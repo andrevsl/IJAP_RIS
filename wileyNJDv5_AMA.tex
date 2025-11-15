@@ -33,6 +33,8 @@
 \acrodef{PWS}[PWS]{\emph{plane wave spectrum}}
 \acrodef{FW}[FW]{\emph{full-wave}}
 \acrodef{HW}[HW]{\emph{hardware}}
+\acrodef{RC}[RC]{\emph{reflection coefficient}}
+\acrodef{BC}[BC]{\emph{boundary conditions}}
 
 \begin{document}
 
@@ -93,7 +95,7 @@ In this context, the \ac{RIS} emerges as indispensable for including theoretical
  
 The \ac{RIS} \ac{EM} modeling has two counterparts: the channel or propagation model and the physical hardware design. Both are dependent on Maxwell's equations and the wave equation \cite{EMFundamentalsApp6GImpModel}.
 The harmonic solution of the \ac{NDHWE} is preferred for propagation scenarios due to its mathematical simplicity. It provides valuable information that aids, for example, network optimization algorithms.
-Statistical tools are often used to overcome accuracy limitations caused by the heavy anisotropies of the environments. Hence, one finds "natural" metamaterials everywhere, along with random and time-varying impulsive events. Therefore, it is impossible to model the propagation scenario without stochastic science. However, having more deterministic information about a scenario with significant uncertainty would allow for better system dissociation and improvement. Furthermore, the density currents or complex reflection coefficients are not realistically implemented in other models as they are by the \ac{INVPWE}.
+Statistical tools are often used to overcome accuracy limitations caused by the heavy anisotropies of the environments. Hence, one finds "natural" metamaterials everywhere, along with random and time-varying impulsive events. Therefore, it is impossible to model the propagation scenario without stochastic science. However, having more deterministic information about a scenario with significant uncertainty would allow for better system dissociation and improvement. Furthermore, the density currents or complex \ac{RC}s are not realistically implemented in other models as they are by the \ac{INVPWE}.
 Moreover, the \ac{INVPWE} for guided or discontinuous fields are more compatible with the hardware design. In contrast, the \ac{FW} methods, which solve Maxwell's Equations in vectorial form, are well-proven experimentally and recognized by the academic and industrial communities \cite{comsol,AnsysHFSS,CST_MWS}. It adds the scalar potential that complies with electrostatic and Gauss's law of coupled charges, where each point of a conductor with a density current is in fact an interacting charge. Thus, the \ac{INVPWE} considers not only the mutual coupling of all polarizations with each other but also the generation of surface waves and edge effects because the entire surface is coupled by the complete EM continuity. Conversely, the \ac{INVPWE} is impractical for large scenarios due to computational cost.
 
 Unanimously for all these methods, all solutions can be described by a \ac{PWS}. These complex exponentials cannot be considered only as mathematical entities. Instead, they give rise to the definition of physical plane waves with an inherent infinitesimal direction/sense, their oscillation of energy and momentum over space and time, and infinite wavefronts that interfere with each other to shape complex beams. The difference between the \ac{INVPWE} and the \ac{NDHWE} is that the magnetic or electric vector potential is the unknown. Thus, for \ac{INVPWE}, the plane waves not only undergo time differentiation to form the final field, but they also undergo spatial linear transformations from the electric scalar potential term. Since the perturbation source is harmonic, the electromagnetic field remains a harmonic function and can be expanded by a plane wave spectrum, backed by the Dirichlet–Jordan test \cite{LejeuneDirichlet1829, Jordan_2013}.
@@ -122,40 +124,17 @@ On the other side, within the continuous set, the \ac{FW} numerical methods are 
 
 Moreover, since the \ac{RIS} is never truly infinite, even for large arrays, full-size simulations are generally warranted.
 
-This work aims to bridge the gap between the physical modeling of the \ac{HW} and the modeling of propagation channels. A hybrid \ac{EM} modeling approach is proposed that incorporates \acl{FW} simulation characteristics without requiring full \ac{3D} characterization for accurate modeling of the \ac{RIS} physical \acl{HW}, alongside a discrete component aided by the \ac{PWTL} theory to map the whole structure's equivalent electrical circuit. This methodology not only reduces computational cost by minimizing the 3D mesh but also offers the possibility of more physically accurate modeling and optimization using equivalent electrical circuits, moving beyond the trial-and-error approach for arbitrary physical structures. Furthermore, this provides more reliable current density and reflection coefficients for studying the propagation channels within discrete models.
+This work aims to bridge the gap between the physical modeling of the \ac{HW} and the modeling of propagation channels. A hybrid \ac{EM} modeling approach is proposed that incorporates \acl{FW} simulation characteristics without requiring full \ac{3D} characterization for accurate modeling of the \ac{RIS} physical \acl{HW}, alongside a discrete component aided by the \ac{PWTL} theory to map the whole structure's equivalent electrical circuit. This methodology not only reduces computational cost by minimizing the 3D mesh but also offers the possibility of more physically accurate modeling and optimization using equivalent electrical circuits, moving beyond the trial-and-error approach for arbitrary physical structures. Furthermore, this provides more reliable current density and \ac{RC}s for studying the propagation channels within discrete models.
 
-In this initial work, we evaluate the effect of mutual coupling and surface waves on \ac{RIS} beam control, and analyze the accuracy of the mapping between the surface impedance circuit and the reflection coefficient. The beam control is first performed using the \ac{PWTL} physics, and subsequently addressed using the \ac{FW} physics of the \ac{MoM}.
-
-
-\section{Another first level head}\label{sec2}
-
-Nulla malesuada porttitor diam. Donec felis erat, congue non, volutpat at, tincidunt tristique, libero. Vivamus viverra
-fermentum felis. Donec nonummy pellentesque ante. Phasellus adipiscing semper elit. Proin fermentum massa ac
-quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo \cite{Liska2010}. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. Sed lacinia
-nulla vitae enim. Pellentesque tincidunt purus vel magna. Integer non enim. Praesent euismod nunc eu purus. Donec
-bibendum quam in tellus. Nullam cursus pulvinar lectus. Donec et mi. Nam vulputate metus eu enim. Vestibulum
-pellentesque felis eu massa. Example for bibliography citation \cite{Taylor1937}, text \cite{Knupp1999,Kamm2000} inserted in text for your reference.
-
-Quisque ullamcorper placerat ipsum. Cras nibh \cite{Kucharik2003,Blanchard2015}. Morbi vel justo vitae lacus tincidunt ultrices. Lorem ipsum dolor sit
-amet, consectetuer adipiscing elit. In hac habitasse platea dictumst. Integer tempus convallis augue. Etiam facilisis.
-Nunc elementum fermentum wisi. Aenean placerat. Ut imperdiet, enim sed gravida sollicitudin, felis odio placerat
-quam, ac pulvinar elit purus eget enim. Nunc vitae tortor. Proin tempus nibh sit amet nisl. Vivamus quis tortor
-vitae risus porta vehicula.
-
-Fusce mauris. Vestibulum luctus nibh at lectus. Sed bibendum, nulla a faucibus semper, leo velit ultricies tellus, ac
-venenatis arcu wisi vel nisl. Vestibulum diam. (Figure \ref{fig1} and \ref{fig2}) Aliquam pellentesque, augue quis sagittis posuere, turpis lacus congues
-quam, in hendrerit risus eros eget felis. Maecenas eget erat in sapien mattis porttitor. Vestibulum porttitor. Nulla facilisi. Sed a turpis eu lacus commodo facilisis. Morbi fringilla, wisi in dignissim interdum, justo lectus sagittis dui, et
-vehicula libero dui cursus dui. Mauris tempor ligula sed lacus. Duis cursus enim ut augue. Cras ac magna. Cras nulla.
-Nulla egestas. Curabitur a leo. Quisque egestas wisi eget nunc. Nam feugiat lacus vel est. Curabitur consectetuer.
+In this initial work, we evaluate the effect of mutual coupling and surface waves on \ac{RIS} beam control, and analyze the accuracy of the mapping between the surface impedance circuit and the \ac{RC}. The beam control is first performed using the \ac{PWTL} physics, and subsequently addressed using the \ac{FW} physics of the \ac{MoM}.
 
 
-\begin{figure*}[t]
-\centerline{\includegraphics[width=\textwidth,height=9pc,draft]{empty}}
-\caption{This is the sample figure caption.\label{fig1}}
-\end{figure*}
+\section{PROBLEM THEORY AND METHODOLOGY}\label{sec2}
 
-Suspendisse vel felis. Ut lorem lorem, interdum eu, tincidunt sit amet, laoreet vitae, arcu. Aenean faucibus pede eu
+
+Suspendisse vel
+ 
+ vfelis. Ut lorem lorem, interdum eu, tincidunt sit amet, laoreet vitae, arcu. Aenean faucibus pede eu
 ante. Praesent enim elit, rutrum at, molestie non, nonummy vel, nisl. Ut lectus eros, malesuada sit amet, fermentum
 eu, sodales cursus, magna. Donec eu purus. Quisque vehicula, urna sed ultricies auctor, pede lorem egestas dui, et
 convallis elit erat sed nulla. Donec luctus. Curabitur et nunc. Aliquam dolor odio, commodo pretium, ultricies non,
@@ -180,22 +159,7 @@ turpis, fermentum vel, eleifend faucibus, vehicula eu, lacus.
 
 \subsection{Second level head}
 
-Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec odio elit, dictum
-in, hendrerit sit amet, egestas sed, leo. Praesent feugiat sapien aliquet odio. Integer vitae justo. Aliquam vestibulum
-fringilla lorem. Sed neque lectus, consectetuer at, consectetuer sed, eleifend ac, lectus. Nulla facilisi. Pellentesque
-eget lectus. Proin eu metus. Sed porttitor. In hac habitasse platea dictumst. Suspendisse eu lectus. Ut mi mi, lacinia
-sit amet, placerat et, mollis vitae, dui. Sed ante tellus, tristique ut, iaculis eu, malesuada ac, dui. Mauris nibh leo,
-facilisis non, adipiscing quis, ultrices a, dui.
-
-Morbi luctus, wisi viverra faucibus pretium, nibh est placerat odio, nec commodo wisi enim eget quam. Quisque
-libero justo, consectetuer a, feugiat vitae, porttitor eu, libero. Suspendisse sed mauris vitae elit sollicitudin malesuada.
-
-Maecenas ultricies eros sit amet ante. Ut venenatis velit. Maecenas sed mi eget dui varius euismod. Phasellus aliquet
-volutpat odio. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Pellentesque sit
-amet pede ac sem eleifend consectetuer. Nullam elementum, urna vel imperdiet sodales, elit ipsum pharetra ligula,
-ac pretium ante justo a nulla. Curabitur tristique arcu eu metus. Vestibulum lectus. Proin mauris. Proin eu nunc eu
-urna hendrerit faucibus. Aliquam auctor, pede consequat laoreet varius, eros tellus scelerisque quam, pellentesque
-hendrerit ipsum dolor sed augue. Nulla nec lacus.
+Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec 
 
 \begin{quote}
 This is an example \cite{Burton2013,Berndt2011,Kucharik2012} for quote text. This is an example for quote text. This is an example for quote text. This is an example for quote text \cite{Breil2015}. This is an example for quote text. This is an example for quote text. This is an example for quote text. This is an example for quote text. This is an example for quote text. This is an example for quote text \cite{Barth1997}. This is an example for quote text. This is an example for quote text. This is an example for quote text.
@@ -225,58 +189,6 @@ a lacus. Praesent vel arcu ut tortor cursus volutpat. In vitae pede quis diam bi
 convallis neque. Sed dolor orci, scelerisque ac, dapibus nec, ultricies ut, mi. Duis nec dui quis leo sagittis commodo.
 
 
-\subsubsection{Third level head}
-
-Aliquam lectus. Vivamus leo. Quisque ornare tellus ullamcorper nulla. Mauris porttitor pharetra tortor. Sed fringilla
-justo sed mauris. Mauris tellus. Sed non leo. Nullam elementum, magna in cursus sodales, augue est scelerisque
-sapien, venenatis congue nulla arcu et pede. Ut suscipit enim vel sapien. Donec congue. Maecenas urna mi, suscipit
-in, placerat ut, vestibulum ut, massa. Fusce ultrices nulla et nisl.
-
-\paragraph{Fourth level head}
-
-Sed feugiat. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Ut pellentesque
-augue sed urna. Vestibulum diam eros, fringilla et, consectetuer eu, nonummy id, sapien. Nullam at lectus. In sagittis
-ultrices mauris. Curabitur malesuada erat sit amet massa. Fusce blandit. Aliquam erat volutpat. Aliquam euismod.
-Aenean vel lectus. Nunc imperdiet justo nec dolor.
-
-Etiam euismod. Fusce facilisis lacinia dui. Suspendisse potenti. In mi erat, cursus id, nonummy sed, ullamcorper
-eget, sapien. Praesent pretium, magna in eleifend egestas, pede pede pretium lorem, quis consectetuer tortor sapien
-facilisis magna. Mauris quis magna varius nulla scelerisque imperdiet. Aliquam non quam. Aliquam porttitor quam
-a lacus. Praesent vel arcu ut tortor cursus volutpat. In vitae pede quis diam bibendum placerat. Fusce elementum
-convallis neque. Sed dolor orci, scelerisque ac, dapibus nec, ultricies ut, mi. Duis nec dui quis leo sagittis commodo.
-
-\subparagraph{Fifth level head.}
-
-Aliquam lectus. Vivamus leo. Quisque ornare tellus ullamcorper nulla. Mauris porttitor pharetra
-tortor. Sed fringilla justo sed mauris. Mauris tellus. Sed non leo. Nullam elementum, magna in cursus sodales, augue
-est scelerisque sapien, venenatis congue nulla arcu et pede. Ut suscipit enim vel sapien. Donec congue. Maecenas
-urna mi, suscipit in, placerat ut, vestibulum ut, massa. Fusce ultrices nulla et nisl.
-
-Etiam ac leo a risus tristique nonummy. Donec dignissim tincidunt nulla. Vestibulum rhoncus molestie odio. Sed
-lobortis, justo et pretium lobortis, mauris turpis condimentum augue, nec ultricies nibh arcu pretium enim. Nunc
-purus neque, placerat id, imperdiet sed, pellentesque nec, nisl. Vestibulum imperdiet neque non sem accumsan laoreet.
-In hac habitasse platea dictumst. Etiam condimentum facilisis libero. Suspendisse in elit quis nisl aliquam dapibus.
-Pellentesque auctor sapien. Sed egestas sapien nec lectus. Pellentesque vel dui vel neque bibendum viverra. Aliquam
-porttitor nisl nec pede. Proin mattis libero vel turpis. Donec rutrum mauris et libero. Proin euismod porta felis.
-Nam lobortis, metus quis elementum commodo, nunc lectus elementum mauris, eget vulputate ligula tellus eu neque.
-Vivamus eu dolor.
-
-Nulla in ipsum. Praesent eros nulla, congue vitae, euismod ut, commodo a, wisi. Pellentesque habitant morbi
-tristique senectus et netus et malesuada fames ac turpis egestas. Aenean nonummy magna non leo. Sed felis erat,
-ullamcorper in, dictum non, ultricies ut, lectus. Proin vel arcu a odio lobortis euismod. Vestibulum ante ipsum primis
-in faucibus orci luctus et ultrices posuere cubilia Curae; Proin ut est. Aliquam odio. Pellentesque massa turpis, cursus
-eu, euismod nec, tempor congue, nulla. Duis viverra gravida mauris. Cras tincidunt. Curabitur eros ligula, varius ut,
-pulvinar in, cursus faucibus, augue (Box~1).
-
-
-Etiam ac leo a risus tristique nonummy. Donec dignissim tincidunt nulla. Vestibulum rhoncus molestie odio. Sed
-lobortis, justo et pretium lobortis, mauris turpis condimentum augue, nec ultricies nibh arcu pretium enim. Nunc
-purus neque, placerat id, imperdiet sed, pellentesque nec, nisl. Vestibulum imperdiet neque non sem accumsan laoreet.
-In hac habitasse platea dictumst. Etiam condimentum facilisis libero. Suspendisse in elit quis nisl aliquam dapibus.
-Pellentesque auctor sapien. Sed egestas sapien nec lectus. Pellentesque vel dui vel neque bibendum viverra. Aliquam
-porttitor nisl nec pede. Proin mattis libero vel turpis. Donec rutrum mauris et libero. Proin euismod porta felis.
-Nam lobortis, metus quis elementum commodo, nunc lectus elementum mauris, eget vulputate ligula tellus eu neque.
-Vivamus eu dolor.
 
 \begin{boxwithhead}
 {BOX 1\quad This is sample for Box head and text}
@@ -313,13 +225,7 @@ nibh. Pellentesque wisi. Nullam malesuada. Morbi ut tellus ut pede tincidunt por
 consectetuer adipiscing elit. Etiam congue neque id dolor.
 
 
-Donec et nisl at wisi luctus bibendum. Nam interdum tellus ac libero. Sed sem justo, laoreet vitae, fringilla at,
-adipiscing ut, nibh. Maecenas non sem quis tortor eleifend fermentum. Etiam id tortor ac mauris porta vulputate.
-Integer porta neque vitae massa. Maecenas tempus libero a libero posuere dictum. Vestibulum ante ipsum primis in
-faucibus orci luctus et ultrices posuere cubilia Curae; Aenean quis mauris sed elit commodo placerat. Class aptent
-taciti sociosqu ad litora torquent per conubia nostra, per inceptos hymenaeos. Vivamus rhoncus tincidunt libero.
-Etiam elementum pretium justo. Vivamus est. Morbi a tellus eget pede tristique commodo. Nulla nisl. Vestibulum
-sed nisl eu sapien cursus rutrum.
+
 
 \begin{boxtext}%
 {\noindent This is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext this is sample for boxtext.}
@@ -460,16 +366,7 @@ Example proposition text. Example proposition text. Example proposition text. Ex
 Nulla malesuada porttitor diam. Donec felis erat, congue non, volutpat at, tincidunt tristique, libero. Vivamus
 viverra fermentum felis. Donec nonummy pellentesque ante. Phasellus adipiscing semper elit. Proin fermentum massa
 ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. Sed lacinia
-nulla vitae enim. Pellentesque tincidunt purus vel magna. Integer non enim. Praesent euismod nunc eu purus. Donec
-bibendum quam in tellus. Nullam cursus pulvinar lectus. Donec et mi. Nam vulputate metus eu enim. Vestibulum
-pellentesque felis eu massa.
 
-Quisque ullamcorper placerat ipsum. Cras nibh. Morbi vel justo vitae lacus tincidunt ultrices. Lorem ipsum dolor sit
-amet, consectetuer adipiscing elit. In hac habitasse platea dictumst. Integer tempus convallis augue. Etiam facilisis.
-Nunc elementum fermentum wisi. Aenean placerat. Ut imperdiet, enim sed gravida sollicitudin, felis odio placerat
-quam, ac pulvinar elit purus eget enim. Nunc vitae tortor. Proin tempus nibh sit amet nisl. Vivamus quis tortor
-vitae risus porta vehicula.
 
 \begin{definition}
 Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text.
@@ -495,17 +392,7 @@ Example for proof text. Example for proof text. Example for proof text. Example 
 
 Nam dui ligula, fringilla a, euismod sodales, sollicitudin vel, wisi. Morbi auctor lorem non justo. Nam lacus libero,
 pretium at, lobortis vitae, ultricies et, tellus. Donec aliquet, tortor sed accumsan bibendum, erat ligula aliquet magna,
-vitae ornare odio metus a mi. Morbi ac orci et nisl hendrerit mollis. Suspendisse ut massa. Cras nec ante. Pellentesque
-a nulla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam tincidunt
-urna. Nulla ullamcorper vestibulum turpis. Pellentesque cursus luctus mauris.
-
-Nulla malesuada porttitor diam. Donec felis erat, congue non, volutpat at, tincidunt tristique, libero. Vivamus
-viverra fermentum felis. Donec nonummy pellentesque ante. Phasellus adipiscing semper elit. Proin fermentum massa
-ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. Sed lacinia
-nulla vitae enim. Pellentesque tincidunt purus vel magna. Integer non enim. Praesent euismod nunc eu purus. Donec
-bibendum quam in tellus. Nullam cursus pulvinar lectus. Donec et mi. Nam vulputate metus eu enim. Vestibulum
-pellentesque felis eu massa.
+vitae ornare odio metus a mi. Morbi ac orci et nisl hendrerit mollis. Suspendisse ut massa. Cras nec 
 
 \begin{proof}[Proof of Theorem~{\rm\ref{thm1}}]
 Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text.
@@ -542,12 +429,7 @@ justo sed mauris. Mauris tellus. Sed non leo. Nullam elementum, magna in cursus 
 sapien, venenatis congue nulla arcu et pede. Ut suscipit enim vel sapien. Donec congue. Maecenas urna mi, suscipit
 in, placerat ut, vestibulum ut, massa. Fusce ultrices nulla et nisl (Table~\ref{tab3}).
 
-Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec odio elit,
-dictum in, hendrerit sit amet, egestas sed, leo. Praesent feugiat sapien aliquet odio. Integer vitae justo. Aliquam
-vestibulum fringilla lorem. Sed neque lectus, consectetuer at, consectetuer sed, eleifend ac, lectus. Nulla facilisi (Figure~\ref{fig3}).
-Pellentesque eget lectus. Proin eu metus. Sed porttitor. In hac habitasse platea dictumst. Suspendisse eu lectus. Ut Curabitur tellus magna, porttitor a, commodo a, commodo in, tortor. Donec interdum. Praesent scelerisque. Mae-
-cenas posuere sodales odio. Vivamus metus lacus, varius quis, imperdiet quis, rhoncus a, turpis. Etiam ligula arcu,
-elementum a, venenatis quis, sollicitudin sed, metus. Donec nunc pede, tincidunt in, venenatis vitae, faucibus vel.
+
 
 
 
@@ -595,23 +477,7 @@ consectetuer adipiscing elit. Etiam congue neque id dolor.
 \end{algorithmic}
 \end{algorithm}
 
-Donec et nisl at wisi luctus bibendum. Nam interdum tellus ac libero. Sed sem justo, laoreet vitae, fringilla at,
-adipiscing ut, nibh. Maecenas non sem quis tortor eleifend fermentum. Etiam id tortor ac mauris porta vulputate.
-Integer porta neque vitae massa \cite{Hirt1974,Benson1992}.  Maecenas tempus libero a libero posuere dictum. Vestibulum ante ipsum primis in
-faucibus orci luctus et ultrices posuere cubilia Curae; Aenean quis mauris sed elit commodo placerat. Class aptent
-taciti sociosqu ad litora torquent per conubia nostra, per inceptos hymenaeos. Vivamus rhoncus tincidunt libero.
-Etiam elementum pretium justo. Vivamus est. Morbi a tellus eget pede tristique commodo \cite{Benson1992}. Nulla nisl. Vestibulum
-sed nisl eu sapien cursus rutrum.
 
-Pellentesque wisi. Nullam malesuada. Morbi ut tellus ut pede tincidunt porta. Lorem ipsum dolor sit amet,
-consectetuer adipiscing elit. Etiam congue neque id dolor.
-
-Donec et nisl at wisi luctus bibendum. Nam interdum tellus ac libero. Sed sem justo, laoreet vitae, fringilla at,
-adipiscing ut, nibh. Integer porta neque vitae massa. Maecenas tempus libero a libero posuere dictum. Vestibulum ante ipsum primis in
-faucibus orci luctus et ultrices posuere cubilia Curae; Aenean quis mauris sed elit commodo placerat.
-Maecenas non sem quis tortor eleifend fermentum. Etiam id tortor ac mauris porta vulputate.
-Integer porta neque vitae massa. Maecenas tempus libero a libero posuere dictum. Vestibulum ante ipsum primis in
-faucibus orci luctus et ultrices posuere cubilia Curae; Aenean quis mauris sed elit commodo placerat. Class aptent
 taciti sociosqu ad litora torquent per conubia nostra, per inceptos hymenaeos. Vivamus rhoncus tincidunt libero.
 Etiam elementum pretium justo. Vivamus est. Morbi a tellus eget pede tristique commodo. Nulla nisl. Vestibulum
 sed nisl eu sapien cursus rutrum.
@@ -642,14 +508,6 @@ tortor. Sed fringilla justo sed mauris. Mauris tellus. Sed non leo. Nullam eleme
 est scelerisque sapien, venenatis congue nulla arcu et pede. Ut suscipit enim vel sapien. Donec congue. Maecenas
 urna mi, suscipit in, placerat ut, vestibulum ut, massa. Fusce ultrices nulla et nisl.
 
-Etiam ac leo a risus tristique nonummy. Donec dignissim tincidunt nulla. Vestibulum rhoncus molestie odio. Sed
-lobortis, justo et pretium lobortis, mauris turpis condimentum augue, nec ultricies nibh arcu pretium enim. Nunc
-purus neque, placerat id, imperdiet sed, pellentesque nec, nisl. Vestibulum imperdiet neque non sem accumsan laoreet.
-In hac habitasse platea dictumst. Etiam condimentum facilisis libero. Suspendisse in elit quis nisl aliquam dapibus.
-Pellentesque auctor sapien. Sed egestas sapien nec lectus. Pellentesque vel dui vel neque bibendum viverra. Aliquam
-porttitor nisl nec pede. Proin mattis libero vel turpis. Donec rutrum mauris et libero. Proin euismod porta felis.
-Nam lobortis, metus quis elementum commodo, nunc lectus elementum mauris, eget vulputate ligula tellus eu neque.
-Vivamus eu dolor.
 
 
 

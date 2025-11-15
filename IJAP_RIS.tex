@@ -1,0 +1,497 @@
+% \documentclass[AMA,Times1COL]{WileyNJDv5}
+\documentclass[HARVARD,LATO2COL]{WileyNJDv5}
+
+
+\articletype{Article Type}%
+
+\received{Date Month Year}
+\revised{Date Month Year}
+\accepted{Date Month Year}
+\journal{Journal}
+\volume{00}
+\copyyear{2023}
+\startpage{1}
+
+\raggedbottom
+
+\usepackage{acronym}
+\acrodef{MoM}[MoM]{\emph{method of moments}}
+\acrodef{RIS}[RIS]{\emph{reconfigarable intelligent surface}}
+\acrodef{ATS}[ATS]{\emph{array theory synthesis}}
+\acrodef{AI}[AI]{\emph{artificial intelligence}}
+\acrodef{IE}[IE]{\emph{intelligent environment }}
+\acrodef{RIS}[RIS]{\emph{Reconfigurable Intelligent Surfaces}}
+\acrodef{EM}[EM]{\emph{electromagnetic}}
+\acrodef{3D}[3D]{\emph{three-dimensional}}
+\acrodef{PWTL}[PWTL]{\emph{plane waves and transmission lines}}
+\acrodef{MIMO}[MIMO]{\emph{multiple-input multiple-output}}
+\acrodef{NDHWE}[NDHWE]{\emph{non-divergent Helmholtz wave equation}}
+\acrodef{INVPWE}[INVPWE]{\emph{inhomogeneous vector potential wave equation}}
+\acrodef{TE}[TE]{\emph{transverse  electric}}
+\acrodef{TM}[TM]{\emph{transverse magnetic}}
+\acrodef{FDTD}[FDTD]{\emph{Finite Difference Time-Domain}}
+\acrodef{MIMO}[MIMO]{\emph{multiple-Input multiple-Output}}
+\acrodef{PWS}[PWS]{\emph{plane wave spectrum}}
+\acrodef{FW}[FW]{\emph{full-wave}}
+\acrodef{HW}[HW]{\emph{hardware}}
+\acrodef{RC}[RC]{\emph{reflection coefficient}}
+\acrodef{BC}[BC]{\emph{boundary conditions}}
+
+\begin{document}
+
+\title{Reconfigurable Intelligent Surface by MoM of Continuous and Single Layer of Variable Surface Impedances}
+
+\author[1]{André Lages}
+
+\author[1]{Wendria Cunha}
+
+\author[1]{Waldeir Monteiro}
+\author[2]{André M. Cavalcante}
+\author[1,3]{Gilvan Borges}
+\author[1]{ João C. W. A. Costa}
+\author[1]{ Karlo Q. da Costa}
+
+\authormark{TAYLOR \textsc{et al.}}
+\titlemark{Reconfigurable Intelligent Surface by MoM of Continuous and Single Layer of Variable Surface Impedances}
+
+\address[1]{\orgdiv{Department of Electrical Engineering}, \orgname{Federal University of Pará}, \orgaddress{\state{Pará}, \country{Brazil}}}
+
+\address[2]{\orgdiv{Department Name}, \orgname{Ericsson Telecommunications Ltda.}, \orgaddress{\state{São Paulo}, \country{Brazil}}}
+
+\address[3]{\orgdiv{Department of Electrical Engineering}, \orgname{Federal Institute of Pará}, \orgaddress{\state{Pará}, \country{Brazil}}}
+
+\corres{Corresponding author André Lages, This is sample corresponding address. \email{eng.andrelages@gmail.com}}
+
+\presentaddress{This is sample for present address text this is sample for present address text.}
+
+%\fundingInfo{Text}
+%\JELinfo{ejlje}
+
+\abstract[Abstract]{This work proposes a hybrid methodology to model the reconfigurable intelligent surfaces (RIS) using the method of moments (MoM), plane waves and transmission lines (PWTL) theory, and array theory synthesis (ATS). The method encompasses the full wave nature of the MoM, taking into account the electromagnetic continuity and the discrete or disjunct modeling among the elements of the PWTL and ATS. The PWTL provides a mapping between the surface impedance of each element and an equivalent circuit of the RIS element, as well as the reflection coefficient of the RIS in order to be controlled by the ATS beam reference chosen. Thus, one proposes a framework more physically consistent, halfway between the hardware design and the channel modeling. In the first moment, the beam sweep with PWTL surface impedance was performed, with good control for half wavelength spacing until 30 Degrees, being possible to observe the mutual coupling and surface waves grating lobes for greater angles. Afterwards, the surface impedance based on MoM formulation was also analysed, taking into account the mutual coupling and surface waves. An wider angle dynamic was obtained without the deterioration that occurred in the previous modeling.}
+
+\keywords{6G, RIS, Intelligent Environments, MoMCSL, Plane Waves.}
+
+\jnlcitation{\cname{%
+\author{Lages A.},
+\author{Lauritzen P},
+\author{Erath C}, and
+\author{Costa K.}}.
+\ctitle{On simplifying ‘incremental remap’-based transport schemes.} \cjournal{\it J Comput Phys.} \cvol{2021;00(00):1--18}.}
+
+
+\maketitle
+
+\renewcommand\thefootnote{}
+\footnotetext{\textbf{Abbreviations:} ANA, anti-nuclear antibodies; APC, antigen-presenting cells; IRF, interferon regulatory factor.}
+
+\renewcommand\thefootnote{\fnsymbol{footnote}}
+\setcounter{footnote}{1}
+
+\section{Introduction}\label{sec1}
+
+The evolving connectivity driven by science over the last 200 years is pushing the boundaries of societal transformation across all economic segments even faster, especially supported recently by cutting-edge electronics, computation, and \ac{AI}.
+While 5G is not yet fully deployed as promised within the mass consumer market, 6G is already capturing all the attention with an unprecedented level of engagement for the ubiquitous communication of everything. The paradigm of Intelligent Environments is arising, supported by a huge spectrum and denser cells of various sizes \cite{Towards6GEvolution,Discussion6GArchitectureEvolution}. Cell-free massive \ac{MIMO} is resurrecting the concept of Ad-hoc Networking, which was almost disregarded in the past due to computational power limitations. In the future, every point in space can be a user and/or a base station \cite{ScalableCellFreeEmil,UltradenseCFMMIMO6G}.
+
+In this context, the \ac{RIS} emerges as indispensable for including theoretically unanimated spatial entities within the \ac{IE} \cite{RIS6GPrinciplesApp,SmartRISIRSmodeling,RISEMil3Myths2Questions}. Due to their potential low cost, they can be deployed virtually anywhere, thereby conserving energy that would otherwise be dissipated by previously ignored or "despised" spatial entities. These are now not only visible and alive, but they can also dynamically empower and improve all types of telecommunication networks \cite{RISPinciplesOpportunities}.
+ 
+The \ac{RIS} \ac{EM} modeling has two counterparts: the channel or propagation model and the physical hardware design. Both are dependent on Maxwell's equations and the wave equation \cite{EMFundamentalsApp6GImpModel}.
+The harmonic solution of the \ac{NDHWE} is preferred for propagation scenarios due to its mathematical simplicity. It provides valuable information that aids, for example, network optimization algorithms.
+Statistical tools are often used to overcome accuracy limitations caused by the heavy anisotropies of the environments. Hence, one finds "natural" metamaterials everywhere, along with random and time-varying impulsive events. Therefore, it is impossible to model the propagation scenario without stochastic science. However, having more deterministic information about a scenario with significant uncertainty would allow for better system dissociation and improvement. Furthermore, the density currents or complex \ac{RC}s are not realistically implemented in other models as they are by the \ac{INVPWE}.
+Moreover, the \ac{INVPWE} for guided or discontinuous fields are more compatible with the hardware design. In contrast, the \ac{FW} methods, which solve Maxwell's Equations in vectorial form, are well-proven experimentally and recognized by the academic and industrial communities \cite{comsol,AnsysHFSS,CST_MWS}. It adds the scalar potential that complies with electrostatic and Gauss's law of coupled charges, where each point of a conductor with a density current is in fact an interacting charge. Thus, the \ac{INVPWE} considers not only the mutual coupling of all polarizations with each other but also the generation of surface waves and edge effects because the entire surface is coupled by the complete EM continuity. Conversely, the \ac{INVPWE} is impractical for large scenarios due to computational cost.
+
+Unanimously for all these methods, all solutions can be described by a \ac{PWS}. These complex exponentials cannot be considered only as mathematical entities. Instead, they give rise to the definition of physical plane waves with an inherent infinitesimal direction/sense, their oscillation of energy and momentum over space and time, and infinite wavefronts that interfere with each other to shape complex beams. The difference between the \ac{INVPWE} and the \ac{NDHWE} is that the magnetic or electric vector potential is the unknown. Thus, for \ac{INVPWE}, the plane waves not only undergo time differentiation to form the final field, but they also undergo spatial linear transformations from the electric scalar potential term. Since the perturbation source is harmonic, the electromagnetic field remains a harmonic function and can be expanded by a plane wave spectrum, backed by the Dirichlet–Jordan test \cite{LejeuneDirichlet1829, Jordan_2013}.
+
+Following this, Snell's Law plays an outstanding role in analyzing the interaction across different boundary media, solving the reflection and refraction individually for each plane wave for \ac{TE} and \ac{TM} modes. The Generalized Snell's Law adds the degree of freedom to customize the reflection and refraction by the phase variation across the interface, different from the scenario of two homogeneous media. Therefore, all the EM methods are indeed compliant with plane wave physics, with some particular exceptions for the evanescent and inhomogeneous plane waves. For this reason, all the methods implicitly utilize this physics, beyond their core insights.
+The \ac{EM} modeling of antennas is generally divided into two types by the scientific community: Synthesis and Analysis.
+
+Synthesis refers to deriving an antenna structure from customized performance specifications or requirements for an intended application. An antenna structure is derived from a given set of performance requirements, as described in Chapter 13 of \cite{BalanisAntennaHandbook}. Physical continuity is not considered beforehand.
+
+Analysis involves the comprehensive characterization of the antenna's geometry, simulation, and measurements. Electromagnetic continuity is vital for accurate experimental characterization.
+
+Therefore, the author considers two methodologies: the discrete (or disjoint) and continuous models \cite{TowardEMModelRIS,EMFundamentalsApp6GImpModel}. The disjoint model subdivides the surface into a finite number of elements, treating them as independent plane wave scatterers. This means the variation in \ac{EM} characteristics is discrete and independent across the \ac{RIS} surface. This model is usually employed using high-frequency methods that rely on infinite boundary condition assumptions for subwavelength \ac{RIS} scatterers, thus neglecting mutual coupling. The true physical hardware circuit is dismissed, with ideal current densities either arbitrarily imposed or obtained shallowly from the Love Equivalence Principle.
+
+The continuous model treats the surface as a single, interconnected entity because it inherently accounts for full electromagnetic continuity, even during numerical discretization.
+
+In the discrete (or disjoint) modeling view, asymptotic methods such as Ray Tracing, Geometric Optics (GO), the Geometric Theory of Diffraction (GTD), and the Method of Stationary Phase stand out. These are field-based methods primarily applicable to structures larger than the wavelength. \ac{EM} continuity is only partially considered. These techniques are used to asymptotically evaluate integrals, mostly for the far-field approximation derived from the \ac{NDHWE}, but they can be paired with the \ac{INVPWE} as well.
+The Method of Stationary Phase is well utilized by commercial \ac{FW} software for antennas to obtain the radiation pattern (refer to Chapter 4 of \cite{BalanisAntennas}). To better understand their particularities, the author refers to the well-explained Chapter 16 of \cite{Stutzman2012Antenna} and Chapter 13 of \cite{BalanisAEM}.
+
+Some discrete models become \ac{EM}-compliant by incorporating \ac{RIS} analysis via the equivalent electrical circuit and sheet impedance \cite{EmilRISBook,DiRenzoCommunicationModelRIS,DiRenzoEndtoEndMutual,ChloéPhysicsBasedChannelModel}. The resultant field is then based on these electrical circuit parameters, not ideal synthesis values.
+
+Alternatively, mutual coupling can be inferred through analytical calculation, compliant with \ac{FW} simulations \cite{EMPWTLModel,GSTC}.
+
+The work of \cite{ClerkBDRIS} does not directly derive electromagnetic continuity but transforms the \ac{RIS} system (base station and users) into a scattering matrix model. In microwave network analysis, if this matrix is accurately calculated (e.g., via \ac{FW} simulations), the model aligns well with experimental characteriz ation. The challenge, however, is that the \ac{RIS}, contrary to antenna arrays, has no physical ports.
+
+On the other side, within the continuous set, the \ac{FW} numerical methods are massively used for antennas, phased arrays, and electromagnetic hardware. The integral methods, such as the Finite Element Method (FEM) and the Method of Moments (MoM), are commonly used in the frequency domain. In the time domain, the most famous is the \ac{FDTD} Method (refer to Chapter 14 of \cite{Stutzman2012Antenna}). However, for metasurfaces that are considered symmetric in plane and very large or infinite, Floquet or periodic \ac{BC} can be imposed to save computational complexity, where only one sample of the structure, called the unitary cell, is modeled. But the periodic \ac{BC} assume the effect of infinite identical neighbors. However, border effects for finite surfaces are well known \cite{MunkFiniteAntennaArrayFSS, HansenPhasedArray} \textbf{PROCURAR REF ATUAIS}. Surface waves propagating along a symmetric surface, which are guided modes, suddenly find an open end (free space). Reflection waves are generated and bounce back into the structure—a phenomenon absent in infinite or very large arrays. This can affect the mutual coupling across the entire array.
+
+Moreover, since the \ac{RIS} is never truly infinite, even for large arrays, full-size simulations are generally warranted.
+
+This work aims to bridge the gap between the physical modeling of the \ac{HW} and the modeling of propagation channels. A hybrid \ac{EM} modeling approach is proposed that incorporates \acl{FW} simulation characteristics without requiring full \ac{3D} characterization for accurate modeling of the \ac{RIS} physical \acl{HW}, alongside a discrete component aided by the \ac{PWTL} theory to map the whole structure's equivalent electrical circuit. This methodology not only reduces computational cost by minimizing the 3D mesh but also offers the possibility of more physically accurate modeling and optimization using equivalent electrical circuits, moving beyond the trial-and-error approach for arbitrary physical structures. Furthermore, this provides more reliable current density and \ac{RC}s for studying the propagation channels within discrete models.
+
+In this initial work, we evaluate the effect of mutual coupling and surface waves on \ac{RIS} beam control, and analyze the accuracy of the mapping between the surface impedance circuit and the \ac{RC}. The beam control is first performed using the \ac{PWTL} physics, and subsequently addressed using the \ac{FW} physics of the \ac{MoM}.
+
+
+\section{PROBLEM THEORY AND METHODOLOGY}\label{sec2}
+
+\subsection{RIS Structure}
+The RIS structure of our analysis was proposed in \cite{Lages2023}. Consider a scenario where a plane wave, generated by a distant source, scatters upon a unique and continuous RIS surface composed of a rectangular surface (Li, Wi) with connected variable surface impedances, as shown in Fig. \ref{Fig:RISDescription}. The incident electric field is $\mathbf{\overline{E}_i}$ with TM polarization, elevation angle $\theta_i$, and azimuth angle $\phi_i$ . The scattering phenomena in IRS originates the electric field $\mathbf{\overline{E}_s}$, with elevation angle $\theta_s$, and azimuth angle $\phi_s$. It has $N_{ZsL} \times N_{ZsW}$ elements of ZS is over a surface $S$, however each ZS  
+will have $N_{xZs}$ discretization in $x$ e $N_{yZs}$ discretization  in $y$. Then, one has:
+
+\begin{equation}
+    N_{x}=N_{xZs}N_{ZsL}
+\end{equation}
+\begin{equation}
+    N_{y}=N_{yZs}N_{ZsW}
+\end{equation}
+
+f                                                                                                                                                                                                                                   {TO DO OUTRA FIGURA}
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=8cm, height=6.3cm]{Figures/RISeixosplanar_imresizer.jpg}
+    \caption{RIS surface discretization ilustration}
+     \label{Fig:RISDescription}
+
+  \hfill
+\end{figure}
+
+\subsection{Hybrid Methodology}
+The hybrid solution starts with the array synthesis to generate the desired patterns, without restriction of the complex weights or constants of the plane waves, which are tuned to tailor infinite beam shapes \cite{PWSDiffraction}. For this problem, the complex weights are the reflection coefficient for each surface impedance between the incident field and the scattered field.
+On the other hand, the MoM requires a surface impedance of the RIS to perform FW analysis. From Transmission and Snell's Generalized Law, an arbitrary surface impedance $Z_s$ means an arbitrary intrinsic wave impedance; consequently, different reflection coefficients with nonuniform amplitudes and phases can be attributed. 
+Based on the theory of plane waves  \cite{BalanisAEM,EMPWTLModel,GSTC}, which assumes an infinite interface to solve the reflection and transmission coefficients. One makes an assumption that the plane wave impinging at the defined surface impedance finite with finite area between these two media will generate a scattered field the same as if it were an infinite interface. Besides, the theory of transmission line is commonly used to approximate the isotropic media as a transmission line with a given characteristic impedance. Thus, it is possible to find an analytical relationship between the RIS surface impedance, electrical circuit parameters, and the reflection coefficient of the scattered field for each $Z_s$.  Then, the array synthesis requirements can be translated into the $Z_s$ of MoM for FW simulations.
+In the same way, but using the MoM FW formulation this time, an analytical relationship for a surface impedance   control based on the reflection coefficient reference of the array theory.  If available, the surface impedance values are restricted to the electric circuit model of the RIS.
+
+\textbf{Diagram dos Passos}
+- Array Synthesis
+- Como vi uma vez numa apresentação tua e do Diogo, achei legal, mas depende se tiver certo o raciocinio do paper
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.48\textwidth]{Figures/HibridMethodology300.png}
+    \caption{Hybrid Methodology Steps}
+  \hfill
+\end{figure}
+
+
+
+\subsection{Discrete - Array Theory Synthesis}
+The classical array synthesis is applied to define the beam direction. Its foundation is endorsed by the plane wave solutions of the wave equation, as mentioned previously. For example, in practical applications, the complex reflection coefficients are modified, including the amplitudes and phases of the signals, by means of the amplifiers, phase shifters, and, in this work, it is mimicked by the surface impedance variation.  The reflection coefficient for each RIS element $(N,M)$ was defined as:
+
+\begin{equation}{\label{GammaArray}}
+\Gamma_{NM}=A_{NM} e^{j \Omega^x_{NM}}e^{j \Omega^y_{NM}}.
+\end{equation}
+
+where $A_{NM}$ is the amplitude of the reflection coefficient for each surface impedance or RIS element $(N,M)$. Being $N=0,1,..,N_{ZsL}$  indicated the $x$ -axis grid position, and analogously, $M=0,1,..,N_{ZsW}$, indicating the $y$-axis  grid position. Similarly,  $\Omega^x_{NM}$  are the phase of the reflection coefficient for the $\mathbf{\overline{a}}_x$ component of the propagation vector.  And $\Omega^y_{NM}$ for the $\mathbf{\overline{a}}_y$ component of the propagation vector.  
+Therefore, relating the array theory to the scattering scenario of the RIS, when reflecting an incident signal, applies a weight or complex modulation to the amplitude of the EM incident wave.
+\begin{multline}
+\overline{E}_s=\sum_{N=1}^{N_{ZsL}} \sum_{M=1}^{N_{ZsW}} E_{i}^{x}(N,M) A_{NM}e^{jk p_x^{N,M} (\sin{\theta_i} \cos{\phi_i}+\sin\theta_s \cos \phi_s)+j\Omega_{NM}^x}
+                                e^{jk p_y^{N,M}(\sin{\theta_i} \sin{\phi_i}+\sin \theta_S \sin \phi_s)+j\Omega_{NM}^y}\\ 
+   +\sum_{N=1}^{N_{ZsL}} \sum_{M=1}^{N_{ZsW}}  E_{i}^{y}(N,M)A_{NM}e^{jk p_x^{N,M}(\sin{\theta_i} \cos{\phi_i}+\sin \theta_s \cos \phi_s)+j\Omega_{NM}^x}
+                                e^{jk p_y^{N,M}(\sin{\theta_i} \sin{\phi_i}+\sin \theta_s \sin \phi_s)+j\Omega_{NM}^y}\\                             
+\end{multline}
+
+Onde defines $k$ as the propagation constant in the free space, $E_{i}^{x}(N,M)$ is the complex intensity of the $x$-component of the incident field,  $E_{i}^{y}(N,M)$ is the complex intensity of the $y$-component of the incident field. And $p_{x}^{N,M}$ as the $x$ position  of the position vector at the index grid $N,M$. Similarly, $p_{y}^{N,M}$ as the $y$ position of the position vector at the index grid $N,M$.
+The phase condition, according to array theory, for the EM field to be scattered in the $(\theta_s,\phi_s)$ direction, is that the phase of the field scattered at the surface in the $(\theta_s,\phi_s)$ direction must be equal to zero, or a multiple of $2\pi$. Using the null option for mathematical simplicity, we have:
+\begin{align}{\label{CondFaseArrayX}}
+\Omega_{NM}^{x}=-k(    p_x^{N,M}\sin{\theta_i} \cos{\phi_i} + 
+p_x^{N,M}\sin{\theta_s} \cos{\phi_s} ).
+\end{align}
+\begin{align}{\label{CondFaseArray}}
+\Omega_{NM}^y=-k(p_y^{N,M}\sin{\theta_i} \sin{\phi_i}
++ p_y^{N,M}\sin{\theta_s} \sin{\phi_s}).
+\end{align}
+Another important observation is that the complex exponentials are similar to the discrete Fourier expansion.  The Fourier spectra have a period $2\pi$. The discrete Fourier transform is cyclic; it repeats the signal for each $\pi/(d\lambda)$, but not accounting for negative frequencies or arguments, being $d$ the array spacing in $\lambda$. Then, for $d>1/2$, the period decreases. Then, for wide angles we have grating lobes shifted into the visible region (physically observable angles) from the cyclic periodicity, which were inside the invisible region, the region representing the cyclic replica of the spectra. 
+Therefore, to avoid aliasing and these grating lobes with maximum value for isotropic sources, following the Nyquist theorem, the array spacing, respectively, for $x$-direction and $y$ direction should be \cite{OrfanidisEWA}:
+\begin{align}{\label{CondFaseArrayy}}
+d_x<\frac{1}{1+|\sin\theta_s\cos\phi_s|}
+\end{align}
+\begin{align}{\label{CW4EondFaseArrayy}}
+d_y<\frac{1}{1+|\sin\theta_s\sin\phi_s|}
+\end{align}
+\subsection{Discrete - Plane Wave and Transmission Line}
+The PWTL method is based on the continuity of the tangential electric fields of infinite planes, typical of reflection/refraction cases of Snell's law, but specifically for RIS, the generalized solution \cite{GSTC,EMPWTLModel}. To solve these problems, it's suitable to decompose in TM/TE modes. In this work, one shows the TM solution; hence, the normal component of the field influences the surface current, however, the reflection coefficient was assumed to be isotropic. In appendix A, the solutions found are equivalent to the transmission line theory. The media are seen as transmission lines with the characteristic impedance is equal to the wave intrinsic impedance. The medium 1 has $\eta^{TE/TM}_1$ wave intrinsic impedance,  and $\eta^{TE/TM}_2$ is the wave intrinsic impedance of the medium 2, and the free space intrinsic impedance $\eta^{TE/TM}_0$ . If medium 2 is identical to medium 1, and both are equal to free space, we have $\eta^{TE/TM}_{2}=\eta^{TE/TM}_1=\eta^{TE/TM}_0$. Thus, the reflection coefficient for each RIS element can be defined as:
+\begin{equation}
+    \Gamma(N,M)=\frac{-\eta^{TE/TM}_0}{2Z_s(N,M)+\eta^{TE/TM}_0}.
+\end{equation}
+
+And the surface impedance related to the reflection coefficient is:
+\begin{equation}{\label{ZsFromGamma}}
+    Z_s(N,M)=\frac{\eta^{TE/TM}_0(1+\Gamma(N,M))}{2\Gamma(N,M)}.
+\end{equation}
+There, it is possible to tune the surface impedance to achieve the desired pattern from the array synthesis definition.
+
+
+
+
+
+\section{Conclusions}\label{sec5}
+
+Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae,
+felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec
+vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
+Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus
+sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel
+leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur
+auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam.
+Duis eget orci sit amet orci dignissim rutrum.
+
+Nam dui ligula, fringilla a, euismod sodales, sollicitudin vel, wisi. Morbi auctor lorem non justo. Nam lacus libero,
+pretium at, lobortis vitae, ultricies et, tellus. Donec aliquet, tortor sed accumsan bibendum, erat ligula aliquet magna,
+vitae ornare odio metus a mi. Morbi ac orci et nisl hendrerit mollis. Suspendisse ut massa. Cras nec ante. Pellentesque
+a nulla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam tincidunt
+urna. Nulla ullamcorper vestibulum turpis. Pellentesque cursus luctus mauris.
+
+
+%\backmatter
+\bmsection*{Author contributions}
+
+This is an author contribution text. This is an author contribution text. This is an author contribution text. This is an author contribution text. This is an author contribution text.
+
+\bmsection*{Acknowledgments}
+This is acknowledgment text. \cite{Kenamond2013} Provide text here. This is acknowledgment text. Provide text here. This is acknowledgment text. Provide text here. This is acknowledgment text. Provide text here. This is acknowledgment text. Provide text here. This is acknowledgment text. Provide text here. This is acknowledgment text. Provide text here. This is acknowledgment text. Provide text here. This is acknowledgment text. Provide text here.
+
+
+\bmsection*{Financial disclosure}
+
+None reported.
+
+\bmsection*{Conflict of interest}
+
+The authors declare no potential conflict of interests.
+
+\bibliography{wileyNJD-AMA}
+
+
+\bmsection*{Supporting information}
+
+Additional supporting information may be found in the
+online version of the article at the publisher’s website.
+
+
+
+
+\appendix
+
+\bmsection{Program codes appear in Appendix\label{app1}}
+\vspace*{12pt}
+Using the package {\tt listings} you can add non-formatted text as you would do with \verb|\begin{verbatim}| but its main aim is to include the source code of any programming language within your document.\newline Use \verb|\begin{lstlisting}...\end{lstlisting}| for program codes without mathematics.
+
+The {\tt listings} package supports all the most common languages and it is highly customizable. If you just want to write code within your document, the package provides the {\tt lstlisting} environment; the output will be in Computer Modern typewriter font. Refer to the below example:
+
+
+\begin{lstlisting}[caption={Descriptive caption text},label=DescriptiveLabel, basicstyle=\fontsize{8}{10}\selectfont\ttfamily]
+for i:=maxint to 0 do
+begin
+{ do nothing }
+end;
+Write('Case insensitive ');
+WritE('Pascal keywords.');
+\end{lstlisting}
+
+
+
+\bmsubsection{Subsection title of first appendix\label{app1.1a}}
+
+Nam dui ligula, fringilla a, euismod sodales, sollicitudin vel, wisi. Morbi auctor lorem non justo. Nam lacus libero,
+pretium at, lobortis vitae, ultricies et, tellus. Donec aliquet, tortor sed accumsan bibendum, erat ligula aliquet magna,
+vitae ornare odio metus a mi. Morbi ac orci et nisl hendrerit mollis. Suspendisse ut massa. Cras nec ante. Pellentesque
+a nulla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam tincidunt
+urna. Nulla ullamcorper vestibulum turpis. Pellentesque cursus luctus mauris.
+
+Nulla malesuada porttitor diam. Donec felis erat, congue non, volutpat at, tincidunt tristique, libero. Vivamus
+viverra fermentum felis. Donec nonummy pellentesque ante. Phasellus adipiscing semper elit. Proin fermentum massa
+ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. Sed lacinia
+nulla vitae enim. Pellentesque tincidunt purus vel magna. Integer non enim. Praesent euismod nunc eu purus. Donec
+bibendum quam in tellus. Nullam cursus pulvinar lectus. Donec et mi. Nam vulputate metus eu enim. Vestibulum
+pellentesque felis eu massa.
+Nulla malesuada porttitor diam. Donec felis erat, congue non, volutpat at, tincidunt tristique, libero. Vivamus
+viverra fermentum felis. Donec nonummy pellentesque ante. Phasellus adipiscing semper elit. Proin fermentum massa
+ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. Sed lacinia
+nulla vitae enim. Pellentesque tincidunt purus vel magna. Integer non enim. Praesent euismod nunc eu purus. Donec
+bibendum quam in tellus. Nullam cursus pulvinar lectus. Donec et mi. Nam vulputate metus eu enim. Vestibulum
+pellentesque felis eu massa.
+
+\bmsubsubsection{Subsection title of first appendix\label{app1.1.1a}}
+
+\noindent\textbf{Unnumbered figure}
+
+
+\begin{center}
+\includegraphics[width=7pc,height=8pc,draft]{empty}
+\end{center}
+
+
+Fusce mauris. Vestibulum luctus nibh at lectus. Sed bibendum, nulla a faucibus semper, leo velit ultricies tellus, ac
+venenatis arcu wisi vel nisl. Vestibulum diam. Aliquam pellentesque, augue quis sagittis posuere, turpis lacus congue
+quam, in hendrerit risus eros eget felis. Maecenas eget erat in sapien mattis porttitor. Vestibulum porttitor. Nulla
+facilisi. Sed a turpis eu lacus commodo facilisis. Morbi fringilla, wisi in dignissim interdum, justo lectus sagittis dui, et
+vehicula libero dui cursus dui. Mauris tempor ligula sed lacus. Duis cursus enim ut augue. Cras ac magna. Cras nulla.
+
+Nulla egestas. Curabitur a leo. Quisque egestas wisi eget nunc. Nam feugiat lacus vel est. Curabitur consectetuer.
+Suspendisse vel felis. Ut lorem lorem, interdum eu, tincidunt sit amet, laoreet vitae, arcu. Aenean faucibus pede eu
+ante. Praesent enim elit, rutrum at, molestie non, nonummy vel, nisl. Ut lectus eros, malesuada sit amet, fermentum
+eu, sodales cursus, magna. Donec eu purus. Quisque vehicula, urna sed ultricies auctor, pede lorem egestas dui, et
+convallis elit erat sed nulla. Donec luctus. Curabitur et nunc. Aliquam dolor odio, commodo pretium, ultricies non,
+pharetra in, velit. Integer arcu est, nonummy in, fermentum faucibus, egestas vel, odio.
+
+\bmsection{Section title of second appendix\label{app2}}%
+\vspace*{12pt}
+Fusce mauris. Vestibulum luctus nibh at lectus. Sed bibendum, nulla a faucibus semper, leo velit ultricies tellus, ac
+venenatis arcu wisi vel nisl. Vestibulum diam. Aliquam pellentesque, augue quis sagittis posuere, turpis lacus congue
+quam, in hendrerit risus eros eget felis. Maecenas eget erat in sapien mattis porttitor. Vestibulum porttitor. Nulla
+facilisi. Sed a turpis eu lacus commodo facilisis. Morbi fringilla, wisi in dignissim interdum, justo lectus sagittis dui, et
+vehicula libero dui cursus dui. Mauris tempor ligula sed lacus. Duis cursus enim ut augue. Cras ac magna. Cras nulla (Figure~\ref{fig5}).
+
+Nulla egestas. Curabitur a leo. Quisque egestas wisi eget nunc. Nam feugiat lacus vel est. Curabitur consectetuer.
+Suspendisse vel felis. Ut lorem lorem, interdum eu, tincidunt sit amet, laoreet vitae, arcu. Aenean faucibus pede eu
+ante. Praesent enim elit, rutrum at, molestie non, nonummy vel, nisl. Ut lectus eros, malesuada sit amet, fermentum
+eu, sodales cursus, magna. Donec eu purus. Quisque vehicula, urna sed ultricies auctor, pede lorem egestas dui, et
+convallis elit erat sed nulla. Donec luctus. Curabitur et nunc. Aliquam dolor odio, commodo pretium, ultricies non,
+pharetra in, velit. Integer arcu est, nonummy in, fermentum faucibus, egestas vel, odio.
+
+%== Figure 4 ==
+%% Example for figure inside appendix
+\begin{figure}[b]
+\centerline{\includegraphics[height=10pc,width=78mm,draft]{empty}}
+\caption{This is an example for appendix figure.\label{fig5}}
+\end{figure}
+
+\bmsubsection{Subsection title of second appendix\label{app2.1a}}
+
+Sed commodo posuere pede. Mauris ut est. Ut quis purus. Sed ac odio. Sed vehicula hendrerit sem. Duis non odio.
+Morbi ut dui. Sed accumsan risus eget odio. In hac habitasse platea dictumst. Pellentesque non elit. Fusce sed justo
+eu urna porta tincidunt. Mauris felis odio, sollicitudin sed, volutpat a, ornare ac, erat. Morbi quis dolor. Donec
+pellentesque, erat ac sagittis semper, nunc dui lobortis purus, quis congue purus metus ultricies tellus. Proin et quam.
+Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos hymenaeos. Praesent sapien turpis,
+fermentum vel, eleifend faucibus, vehicula eu, lacus.
+
+Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec odio elit,
+dictum in, hendrerit sit amet, egestas sed, leo. Praesent feugiat sapien aliquet odio. Integer vitae justo. Aliquam
+vestibulum fringilla lorem. Sed neque lectus, consectetuer at, consectetuer sed, eleifend ac, lectus. Nulla facilisi.
+Pellentesque eget lectus. Proin eu metus. Sed porttitor. In hac habitasse platea dictumst. Suspendisse eu lectus. Ut
+mi mi, lacinia sit amet, placerat et, mollis vitae, dui. Sed ante tellus, tristique ut, iaculis eu, malesuada ac, dui.
+Mauris nibh leo, facilisis non, adipiscing quis, ultrices a, dui.
+
+\bmsubsubsection{Subsection title of second appendix\label{app2.1.1a}}
+
+Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae,
+felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec
+vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
+Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus
+sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel
+leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur
+auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam.
+Duis eget orci sit amet orci dignissim rutrum (Table~\ref{tab4}).
+
+Nam dui ligula, fringilla a, euismod sodales, sollicitudin vel, wisi. Morbi auctor lorem non justo. Nam lacus libero,
+pretium at, lobortis vitae, ultricies et, tellus. Donec aliquet, tortor sed accumsan bibendum, erat ligula aliquet magna,
+vitae ornare odio metus a mi. Morbi ac orci et nisl hendrerit mollis. Suspendisse ut massa. Cras nec ante. Pellentesque
+a nulla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam tincidunt
+urna. Nulla ullamcorper vestibulum turpis. Pellentesque cursus luctus mauris.
+
+\begin{table*}[t]%
+\centering
+\caption{This is an example of Appendix table showing food requirements of army, navy and airforce.\label{tab4}}%
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llllll@{\extracolsep\fill}}%
+\toprule
+\textbf{Col1 head} & \textbf{Col2 head} & \textbf{Col3 head} & \textbf{Col4 head} & \textbf{Col5 head} & \textbf{Col6 head} \\
+\midrule
+col1 text & col2 text & col3 text & col4 text & col5 text & col6 text\\
+col1 text & col2 text & col3 text & col4 text & col5 text & col6 text\\
+col1 text & col2 text & col3 text& col4 text & col5 text & col6 text\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+
+Example for an equation inside appendix
+\begin{equation}
+{\mathcal{L}} = i \bar{\psi} \gamma^\mu D_\mu \psi - \frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu} - m \bar{\psi} \psi\label{eq25}
+\end{equation}
+
+\bmsection{Example of another appendix section\label{app3}}%
+\vspace*{12pt}
+This is sample for paragraph text this is sample for paragraph text  this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text this is sample for paragraph text
+
+
+
+Nam dui ligula, fringilla a, euismod sodales, sollicitudin vel, wisi. Morbi auctor lorem non justo. Nam lacus libero,
+pretium at, lobortis vitae, ultricies et, tellus. Donec aliquet, tortor sed accumsan bibendum, erat ligula aliquet magna,
+vitae ornare odio metus a mi. Morbi ac orci et nisl hendrerit mollis. Suspendisse ut massa. Cras nec ante. Pellentesque
+a nulla. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Aliquam tincidunt
+urna. Nulla ullamcorper vestibulum turpis. Pellentesque cursus luctus mauris.
+
+Nulla malesuada porttitor diam. Donec felis erat, congue non, volutpat at, tincidunt tristique, libero. Vivamus
+viverra fermentum felis. Donec nonummy pellentesque ante. Phasellus adipiscing semper elit. Proin fermentum massa
+ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. Sed lacinia
+nulla vitae enim. Pellentesque tincidunt purus vel magna. Integer non enim. Praesent euismod nunc eu purus. Donec
+bibendum quam in tellus. Nullam cursus pulvinar lectus. Donec et mi. Nam vulputate metus eu enim. Vestibulum
+pellentesque felis eu massa.
+\begin{equation}
+\mathcal{L} = i \bar{\psi} \gamma^\mu D_\mu \psi
+    - \frac{1}{4} F_{\mu\nu}^a F^{a\mu\nu} - m \bar{\psi} \psi
+\label{eq26}
+\end{equation}
+
+Nulla malesuada porttitor diam. Donec felis erat, congue non, volutpat at, tincidunt tristique, libero. Vivamus
+viverra fermentum felis. Donec nonummy pellentesque ante. Phasellus adipiscing semper elit. Proin fermentum massa
+ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. Sed lacinia
+nulla vitae enim. Pellentesque tincidunt purus vel magna. Integer non enim. Praesent euismod nunc eu purus. Donec
+bibendum quam in tellus. Nullam cursus pulvinar lectus. Donec et mi. Nam vulputate metus eu enim. Vestibulum
+pellentesque felis eu massa.
+
+Quisque ullamcorper placerat ipsum. Cras nibh. Morbi vel justo vitae lacus tincidunt ultrices. Lorem ipsum dolor sit
+amet, consectetuer adipiscing elit. In hac habitasse platea dictumst. Integer tempus convallis augue. Etiam facilisis.
+Nunc elementum fermentum wisi. Aenean placerat. Ut imperdiet, enim sed gravida sollicitudin, felis odio placerat
+quam, ac pulvinar elit purus eget enim. Nunc vitae tortor. Proin tempus nibh sit amet nisl. Vivamus quis tortor
+vitae risus porta vehicula.
+
+
+\begin{center}
+\begin{tabular*}{250pt}{@{\extracolsep\fill}lcc@{\extracolsep\fill}}%
+\toprule
+\textbf{Col1 head} & \textbf{Col2 head} & \textbf{Col3 head} \\
+\midrule
+col1 text & col2 text & col3 text \\
+col1 text & col2 text & col3 text \\
+col1 text & col2 text & col3 text \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+
+Quisque ullamcorper placerat ipsum. Cras nibh. Morbi vel justo vitae lacus tincidunt ultrices. Lorem ipsum dolor sit
+amet, consectetuer adipiscing elit. In hac habitasse platea dictumst. Integer tempus convallis augue. Etiam facilisis.
+Nunc elementum fermentum wisi. Aenean placerat. Ut imperdiet, enim sed gravida sollicitudin, felis odio placerat
+quam, ac pulvinar elit purus eget enim. Nunc vitae tortor. Proin tempus nibh sit amet nisl. Vivamus quis tortor
+vitae risus porta vehicula.
+
+Fusce mauris. Vestibulum luctus nibh at lectus. Sed bibendum, nulla a faucibus semper, leo velit ultricies tellus, ac
+venenatis arcu wisi vel nisl. Vestibulum diam. Aliquam pellentesque, augue quis sagittis posuere, turpis lacus congue
+quam, in hendrerit risus eros eget felis. Maecenas eget erat in sapien mattis porttitor. Vestibulum porttitor. Nulla
+facilisi. Sed a turpis eu lacus commodo facilisis. Morbi fringilla, wisi in dignissim interdum, justo lectus sagittis dui, evehicula libero dui cursus dui. Mauris tempor ligula sed lacus. Duis cursus enim ut augue. Cras ac magna. Cras nulla.
+Nulla egestas. Curabitur a leo. Quisque egestas wisi eget nunc. Nam feugiat lacus vel est. Curabitur consectetuer.
+
+Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec odio elit,
+dictum in, hendrerit sit amet, egestas sed, leo. Praesent feugiat sapien aliquet odio. Integer vitae justo. Aliquam
+vestibulum fringilla lorem. Sed neque lectus, consectetuer at, consectetuer sed, eleifend ac, lectus. Nulla facilisi.
+Pellentesque eget lectus. Proin eu metus. Sed porttitor. In hac habitasse platea dictumst. Suspendisse eu lectus. Ut
+mi mi, lacinia sit amet, placerat et, mollis vitae, dui. Sed ante tellus, tristique ut, iaculis eu, malesuada ac, dui.
+Mauris nibh leo, facilisis non, adipiscing quis, ultrices a, dui.
+
+\nocite{*}% Show all bib entries - both cited and uncited; comment this line to view only cited bib entries;
+
+
+\bmsection*{Author Biography}
+
+\begin{biography}{\includegraphics[width=76pt,height=76pt,draft]{empty}}{
+{\textbf{Author Name.} Please check with the journal's author guidelines whether
+author biographies are required. They are usually only included for
+review-type articles, and typically require photos and brief
+biographies for each author.}}
+\end{biography}
+
+
+\end{document}
