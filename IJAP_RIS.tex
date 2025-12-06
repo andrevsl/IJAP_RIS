@@ -31,21 +31,25 @@
 \acrodef{TE}[TE]{\emph{transverse  electric}}
 \acrodef{TM}[TM]{\emph{transverse magnetic}}
 \acrodef{FDTD}[FDTD]{\emph{Finite Difference Time-Domain}}
-\acrodef{MIMO}[MIMO]{\emph{multiple-Input multiple-Output}}
+\acrodef{MIMO}[MIMO]{\emph{Multiple-Input Multiple-Output}}
 \acrodef{PWS}[PWS]{\emph{plane wave spectrum}}
 \acrodef{FW}[FW]{\emph{full-wave}}
 \acrodef{HW}[HW]{\emph{hardware}}
 \acrodef{RC}[RC]{\emph{reflection coefficient}}
 \acrodef{BC}[BC]{\emph{boundary conditions}}
+\acrodef{DFT}[DFT]{\emph{Discrete Fourier Transform}}
+\acrodef{MoMCSL}[MoMCSL]{\emph{Method of Moments of Continous and Single Layer}}
+\acrodef{AFM}[AFM]{\emph{Array Factor Method}}
+\acrodef{COPOL}[COPOL]{\emph{Copolarization}}
+\acrodef{XPOL}[XPOL]{\emph{Cross‐polarization }}
+
 
 \begin{document}
 
-\title{Reconfigurable Intelligent Surface by MoM of Continuous and Single Layer of Variable Surface Impedances}
+\title{Reconfigurable Intelligent Surface by MoM Continuous and Single Layer of Variable Surface Impedances}
 
 \author[1]{André Lages}
-
 \author[1]{Wendria Cunha}
-
 \author[1]{Waldeir Monteiro}
 \author[2]{André M. Cavalcante}
 \author[1,3]{Gilvan Borges}
@@ -68,7 +72,7 @@
 %\fundingInfo{Text}
 %\JELinfo{ejlje}
 
-\abstract[Abstract]{This work proposes a hybrid methodology to model the reconfigurable intelligent surfaces (RIS) using the method of moments (MoM), plane waves and transmission lines (PWTL) theory, and array theory synthesis (ATS). The method encompasses the full wave nature of the MoM, taking into account the electromagnetic continuity and the discrete or disjunct modeling among the elements of the PWTL and ATS. The PWTL provides a mapping between the surface impedance of each element and an equivalent circuit of the RIS element, as well as the reflection coefficient of the RIS in order to be controlled by the ATS beam reference chosen. Thus, one proposes a framework more physically consistent, halfway between the hardware design and the channel modeling. In the first moment, the beam sweep with PWTL surface impedance was performed, with good control for half wavelength spacing until 30 Degrees, being possible to observe the mutual coupling and surface waves grating lobes for greater angles. Afterwards, the surface impedance based on MoM formulation was also analysed, taking into account the mutual coupling and surface waves. An wider angle dynamic was obtained without the deterioration that occurred in the previous modeling.}
+\abstract[Abstract]{The PWTL provides a mapping between the surface impedance of each element and an equivalent circuit of the RIS element, as well as the reflection coefficient of the RIS in order to be controlled by the ATS beam reference chosen. Thus, one proposes a framework more physically consistent, halfway between the hardware design and the channel modeling. In the first moment, the beam sweep with PWTL surface impedance was performed, with good control for half wavelength spacing until 30 Degrees, being possible to observe the mutual coupling and surface waves grating lobes for greater angles. Afterwards, the surface impedance based on MoM formulation was also analysed, taking into account the mutual coupling and surface waves. An wider angle dynamic was obtained without the deterioration that occurred in the previous modeling.}
 
 \keywords{6G, RIS, Intelligent Environments, MoMCSL, Plane Waves.}
 
@@ -93,7 +97,7 @@
 The evolving connectivity driven by science over the last 200 years is pushing the boundaries of societal transformation across all economic segments even faster, especially supported recently by cutting-edge electronics, computation, and \ac{AI}.
 While 5G is not yet fully deployed as promised within the mass consumer market, 6G is already capturing all the attention with an unprecedented level of engagement for the ubiquitous communication of everything. The paradigm of Intelligent Environments is arising, supported by a huge spectrum and denser cells of various sizes \cite{Towards6GEvolution,Discussion6GArchitectureEvolution}. Cell-free massive \ac{MIMO} is resurrecting the concept of Ad-hoc Networking, which was almost disregarded in the past due to computational power limitations. In the future, every point in space can be a user and/or a base station \cite{ScalableCellFreeEmil,UltradenseCFMMIMO6G}.
 
-In this context, the \ac{RIS} emerges as indispensable for including theoretically unanimated spatial entities within the \ac{IE} \cite{RIS6GPrinciplesApp,SmartRISIRSmodeling,RISEMil3Myths2Questions}. Due to their potential low cost, they can be deployed virtually anywhere, thereby conserving energy that would otherwise be dissipated by previously ignored or "despised" spatial entities. These are now not only visible and alive, but they can also dynamically empower and improve all types of telecommunication networks \cite{RISPinciplesOpportunities}.
+In this context, the \ac{RIS} emerges as indispensable for including theoretically unanimated spatial entities within the \ac{IE} \cite{RIS6GPrinciplesApp,SmartRISIRSmodeling,RISEMil3Myths2Questions}. Due to their potential low cost, they can be deployed virtually anywhere, thereby conserving energy that would otherwise be dissipated by previously ignored spatial entities. These are now not only visible and alive, but they can also dynamically empower and improve all types of telecommunication networks \cite{RISPinciplesOpportunities}.
  
 The \ac{RIS} \ac{EM} modeling has two counterparts: the channel or propagation model and the physical hardware design. Both are dependent on Maxwell's equations and the wave equation \cite{EMFundamentalsApp6GImpModel}.
 The harmonic solution of the \ac{NDHWE} is preferred for propagation scenarios due to its mathematical simplicity. It provides valuable information that aids, for example, network optimization algorithms.
@@ -126,7 +130,7 @@ On the other side, within the continuous set, the \ac{FW} numerical methods are 
 
 Moreover, since the \ac{RIS} is never truly infinite, even for large arrays, full-size simulations are generally warranted.
 
-This work aims to bridge the gap between the physical modeling of the \ac{HW} and the modeling of propagation channels. A hybrid \ac{EM} modeling approach is proposed that incorporates \acl{FW} simulation characteristics without requiring full \ac{3D} characterization for accurate modeling of the \ac{RIS} physical \acl{HW}, alongside a discrete component aided by the \ac{PWTL} theory to map the whole structure's equivalent electrical circuit. This methodology not only reduces computational cost by minimizing the 3D mesh but also offers the possibility of more physically accurate modeling and optimization using equivalent electrical circuits, moving beyond the trial-and-error approach for arbitrary physical structures. Furthermore, this provides more reliable current density and \ac{RC}s for studying the propagation channels within discrete models.
+This work aims to bridge the gap between the physical modeling of the \ac{HW} and the modeling of propagation channels. A hybrid \ac{EM} modeling approach is proposed that incorporates \acl{FW} simulation characteristics without requiring full \ac{3D} characterization for accurate modeling of the \ac{RIS} physical \acl{HW}, alongside a discrete component aided by the \ac{PWTL} theory to map the whole structure's equivalent electrical circuit. This methodology not only reduces computational cost by minimizing the 3D mesh but also offers the possibility of more physically accurate modeling and optimization using equivalent electrical circuits, moving beyond the trial-and-error approach for arbitrary physical structures. Furthermore, this provides more reliable current density and \ac{RC}s for studying the propagation channels within discrete models. This method is called \ac{MoMCSL}.
 
 In this initial work, we evaluate the effect of mutual coupling and surface waves on \ac{RIS} beam control, and analyze the accuracy of the mapping between the surface impedance circuit and the \ac{RC}. The beam control is first performed using the \ac{PWTL} physics, and subsequently addressed using the \ac{FW} physics of the \ac{MoM}.
 
@@ -134,15 +138,14 @@ In this initial work, we evaluate the effect of mutual coupling and surface wave
 \section{PROBLEM THEORY AND METHODOLOGY}\label{sec2}
 
 \subsection{RIS Structure}
-The RIS structure of our analysis was proposed in \cite{Lages2023}. Consider a scenario where a plane wave, generated by a distant source, scatters upon a unique and continuous RIS surface composed of a rectangular surface (Li, Wi) with connected variable surface impedances, as shown in Fig. \ref{Fig:RISDescription}. The incident electric field is $\mathbf{\overline{E}_i}$ with TM polarization, elevation angle $\theta_i$, and azimuth angle $\phi_i$ . The scattering phenomena in RIS originates the electric field $\mathbf{\overline{E}_s}$, with elevation angle $\theta_s$, and azimuth angle $\phi_s$. It has $N_{ZsL} \times N_{ZsW}$ elements of surface impedance is over a surface $S$, however each surface impedance  
-will have $N_{xZs}$ discretization in $x$ e $N_{yZs}$ discretization  in $y$. Then, one has the number of mesh units for the Cartesian axis:
+The $\ac{RIS}$ structure of our analysis was proposed in \cite{Lages2023}. Consider a scenario where a plane wave, generated by a distant source, scatters upon a unique and continuous $\ac{RIS}$ surface composed of a rectangular surface ($L_i, W_i$) with connected variable surface impedances, as shown in Fig. \ref{Fig:RISDescription}. The incident electric field is $\mathbf{\overline{E}_i}$, with $\ac{TM}$ polarization, elevation angle $\theta_i$ $(rad)$, and azimuth angle $\phi_i$ $(rad)$. The scattering phenomenon in the $\ac{RIS}$ originates the electric field $\mathbf{\overline{E}_s}$, with elevation angle $\theta_s$ $(rad)$ and azimuth angle $\phi_s$ $(rad)$. The surface $S$ has $N_{ZsL} \times N_{ZsW}$ elements of surface impedance. However, each surface impedance element will have $N_{xZs}$ discretization in $x$ and $N_{yZs}$ discretization in $y$. Thus, the number of mesh units for the Cartesian axes are given by:
+\begin{equation}
+    N_{x}=N_{xZs}N_{ZsL}.
+\end{equation}
+\begin{equation}
+    N_{y}=N_{yZs}N_{ZsW}.
+\end{equation}
 
-\begin{equation}
-    N_{x}=N_{xZs}N_{ZsL}
-\end{equation}
-\begin{equation}
-    N_{y}=N_{yZs}N_{ZsW}
-\end{equation}
 \begin{figure}[htb]
     \centering
     \includegraphics[width=8cm, height=4.5cm]{FigImoc/planarEixo_imresizer300.jpg}
@@ -151,35 +154,29 @@ will have $N_{xZs}$ discretization in $x$ e $N_{yZs}$ discretization  in $y$. Th
 \end{figure}
 
 \subsection{Hybrid Methodology}
-The hybrid solution starts with the array synthesis to generate the desired patterns, without restriction of the complex weights or constants of the plane waves, which are tuned to tailor infinite beam shapes \cite{PWSDiffraction}. For this problem, the complex weights are the \ac{RC} for each surface impedance between the incident field and the scattered field.
-On the other hand, the MoM requires a surface impedance of the RIS to perform FW analysis. From Transmission and Snell's Generalized Law, an arbitrary surface impedance $Z_s$ is equivalent to an arbitrary intrinsic wave impedance; consequently, different reflection coefficients with nonuniform amplitudes and phases can be attributed. 
-Based on the theory of plane waves  \cite{BalanisAEM,EMPWTLModel,GSTC}, which assumes an infinite interface to solve the reflection and transmission coefficients. One makes an assumption that the plane wave impinging at the defined surface impedance finite with finite area between these two media will generate a scattered field the same as if it were an infinite interface. Besides, the theory of transmission line is commonly used to approximate the isotropic media as a transmission line with a given characteristic impedance. Thus, it is possible to find an analytical relationship between the RIS surface impedance, electrical circuit parameters, and the reflection coefficient $\Gamma$ of the scattered field for each $Z_s$.  Then, the array synthesis requirements can be translated into the $Z_s$ of MoM for FW simulations.
-In the same way, but using the MoM FW formulation this time, an analytical relationship for a surface impedance   control based on the reflection coefficient reference of the array theory.  If available, the surface impedance values are restricted to the electric circuit model of the RIS.
-
-
-
+The hybrid solution starts with array synthesis to generate the desired patterns, where the complex weights (or constants) of the plane waves are tuned to tailor an infinite number of beam shapes \cite{PWSDiffraction}. For this problem, these complex weights correspond to the $\ac{RC}$ for each surface impedance, which relates the incident and scattered fields. Conversely, the $\ac{MoM}$ requires the $\ac{RIS}$ surface impedance to perform $\ac{FW}$ analysis. From Transmission and Snell's Generalized Law, a specific surface impedance $Z_s$ $(\Omega/sq)$ can be related to the intrinsic wave impedance $\eta$; consequently, $Z_s$ enables the attribution of different reflection coefficients ($\Gamma$) with nonuniform amplitudes and phases. The theory of plane waves \cite{BalanisAEM,EMPWTLModel,GSTC} assumes an infinite interface to solve for the reflection and transmission coefficients. A key assumption is made here: the scattered field generated by a plane wave impinging on a finite surface impedance with finite area will be the same as if the interface were infinite. Furthermore, \ac{PWTL} theory is commonly used to approximate isotropic media as a transmission line with a given characteristic impedance. Thus, an analytical relationship can be found between the $\ac{RIS}$ surface impedance ($Z_s$), its electrical circuit parameters, and the reflection coefficient $\Gamma$ of the scattered field. This relationship allows the translation of array synthesis requirements ($\Gamma$ complex values) into the required $Z_s$ values for $\ac{MoM}$ $\ac{FW}$ simulations. Conversely, the $\ac{MoM}$ $\ac{FW}$ formulation can be used to derive the analytical relationship for surface impedance control, based on the reflection coefficient ($\Gamma$) reference from array theory. These derived surface impedance values must then be restricted by the physical electrical circuit model of the $\ac{RIS}$. The hybrid methodology applied in this work is depiced in Fig. \ref{Fig:hybridmethod}.
 \begin{figure}[htb]
-    \centering
+    \centering 
     \includegraphics[width=6cm, height=5.5cm]{Figures/HibridMethodology300.png}
     \caption{Hybrid Methodology Steps}
+    \label{Fig:hybridmethod}
 \end{figure}
 
 \subsection{Discrete - Array Theory Synthesis}
-The classical array synthesis is applied to define the beam direction. Its foundation is endorsed by the plane wave solutions of the wave equation, as mentioned previously. For example, in practical applications, the complex reflection coefficients are modified, including the amplitudes and phases of the signals, by means of the amplifiers, phase shifters, and, in this work, it is mimicked by the surface impedance variation.  The reflection coefficient for each RIS element $(N,M)$ was defined as:
+Classical array synthesis is applied to define the beam direction. This approach is founded on the plane wave solutions of the wave equation, as mentioned previously. For example, in practical applications, the complex reflection coefficients are modified, including the amplitudes and phases of the signals, by means of amplifiers and phase shifters; in this work, this is achieved by the surface impedance variation. The reflection coefficient for each $\ac{RIS}$ element $(N,M)$ is defined as:
 
 \begin{equation}{\label{GammaArray}}
 \Gamma(N,M)=A_{NM} e^{j \Omega^x_{NM}}e^{j \Omega^y_{NM}}.
 \end{equation}
+Where $A_{NM} \in \mathbb{C}$ is the amplitude of the reflection coefficient for each surface impedance or $\ac{RIS}$ element $(N,M)$. Here, $N=1,..,N_{ZsL}$ indicates the $x$-axis grid position, and analogously, $M=1,..,N_{ZsW}$ indicates the $y$-axis grid position. Similarly, $\Omega^x_{NM}$ $(rad)$ is the phase of the reflection coefficient for the $\mathbf{\overline{a}_x}$ component of the propagation vector, and $\Omega^y_{NM}$ $(rad)$ is the phase for the $\mathbf{\overline{a}_y}$ component of the propagation vector. Therefore, relating the array theory to the $\ac{RIS}$ scattering scenario, the $\ac{RIS}$ applies a weight or complex modulation to the amplitude of the incident $\ac{EM}$ wave when reflecting the signal. The scattered electric field $\mathbf{\overline{E}_s}$ is given by:
 
-where $A_{NM}$ is the amplitude of the reflection coefficient for each surface impedance or RIS element $(N,M)$. Being $N=0,1,..,N_{ZsL}$  indicated the $x$ -axis grid position, and analogously, $M=0,1,..,N_{ZsW}$, indicating the $y$-axis  grid position. Similarly,  $\Omega^x_{NM}$  are the phase of the reflection coefficient for the $\mathbf{\overline{a}}_x$ component of the propagation vector.  And $\Omega^y_{NM}$ for the $\mathbf{\overline{a}}_y$ component of the propagation vector.  
-Therefore, relating the array theory to the scattering scenario of the RIS, when reflecting an incident signal, applies a weight or complex modulation to the amplitude of the EM incident wave.
 \begin{multline}
-\overline{E}_s=\sum_{N=1}^{N_{ZsL}} \sum_{M=1}^{N_{ZsW}} E_{i}^{x}(N,M) A_{NM}e^{j\Delta \varphi_x+j\Omega_{NM}^x}
+\overline{E}_s=\sum_{N=1}^{N_{ZsL}} \sum_{M=1}^{N_{ZsW}}\mathbf{\overline{a}_x} E^{i}_{x}(N,M) A_{NM}e^{j\Delta \varphi_x+j\Omega_{NM}^x}
                                 e^{j\Delta \varphi_y+j\Omega_{NM}^y}\\ 
-   +\sum_{N=1}^{N_{ZsL}} \sum_{M=1}^{N_{ZsW}}  E_{i}^{y}(N,M)A_{NM}e^{j\Delta \varphi_x+j\Omega_{NM}^x}
-                                e^{j\Delta \varphi_y+j\Omega_{NM}^y}\\                             
+   +\sum_{N=1}^{N_{ZsL}} \sum_{M=1}^{N_{ZsW}} \mathbf{\overline{a}_y} E^{i}_{y}(N,M)A_{NM}e^{j\Delta \varphi_x+j\Omega_{NM}^x}
+                                e^{j\Delta \varphi_y+j\Omega_{NM}^y}.                            
 \end{multline}
-the phase shifts due to the incidence and scattering direction are:
+The phase shifts due to the incidence and scattering direction are:
 \begin{subequations}
 \begin{align}{\label{CondFaseArrayX}}
 \Delta \varphi_x=k( p_x^{N,M}\sin{\theta_i} \cos{\phi_i} + 
@@ -190,19 +187,18 @@ p_x^{N,M}\sin{\theta_s} \cos{\phi_s} ).
 + p_y^{N,M}\sin{\theta_s} \sin{\phi_s}).
 \end{align}
 \end{subequations}
-Onde defines $k$ as the propagation constant in the free space, $E_{i}^{x}(N,M)$ is the complex intensity of the $x$-component of the incident field,  $E_{i}^{y}(N,M)$ is the complex intensity of the $y$-component of the incident field. And $p_{x}^{N,M}$ as the $x$ position  of the position vector at the index grid $N,M$. Similarly, $p_{y}^{N,M}$ as the $y$ position of the position vector at the index grid $N,M$.
-The phase condition, according to array theory, for the EM field to be scattered in the $(\theta_s,\phi_s)$ direction, is that the phase of the field scattered at the surface in the $(\theta_s,\phi_s)$ direction must be equal to zero, or a multiple of $2\pi$. Using the null option for mathematical simplicity, we have $\Omega_{NM}^{x}=-\Delta \varphi_x$ and $\Omega_{NM}^{y}=-\Delta \varphi_y$.
+Where $k$ $(rad/m)$ defines the propagation constant in free space, $E^{i}_{x}(N,M)$ $(V/m)$ is the complex valued intensity of the $x$-component of the incident field, $E^{i}_{y}(N,M)$ $(V/m)$ is the complex valued intensity of the $y$-component of the incident field, and $p_{x}^{N,M}$ $(m)$ is the $x$ position of the position vector at the grid index $(N,M)$. Similarly, $p_{y}^{N,M}$ $(m)$ is the $y$ position of the position vector at the index grid $(N,M)$. The phase condition for the $\ac{EM}$ field to be scattered in the $(\theta_s,\phi_s)$ direction is that the phase of the scattered field at the surface must be equal to zero or a multiple of $2\pi$, yeilding maximum power direction. To simplify the analysis, we set $\Omega_{NM}^{x}=-\Delta \varphi_x$ and $\Omega_{NM}^{y}=-\Delta \varphi_y$.
 
-Another important observation is that the complex exponentials are similar to the discrete Fourier expansion.  The Fourier spectra have a period $2\pi$. The discrete Fourier transform is cyclic; it repeats the signal for each $\pi/(d\lambda)$, but not accounting for negative frequencies or arguments, being $d$ the array spacing in $\lambda$. Then, for $d>1/2$, the period decreases. Then, for wide angles we have grating lobes shifted into the visible region (physically observable angles) from the cyclic periodicity, which were inside the invisible region, the region representing the cyclic replica of the spectra. 
-Therefore, to avoid aliasing and these grating lobes with maximum value for isotropic sources, following the Nyquist theorem, the array spacing, respectively, for $x$-direction and $y$ direction should be \cite{OrfanidisEWA}:
-\begin{align}{\label{CondFaseArrayy}}
-d_x<\frac{1}{1+|\sin\theta_s\cos\phi_s|}
+An important observation is that the complex phase exponentials used in array theory are analogous to the Discrete Fourier expansion. The array factor, which is analogous to the $\ac{DFT}$, is cyclic; it repeats its pattern with a period related to the element spacing $d$ in wavelengths $\lambda$. When the element spacing $d>1/2\lambda$, the array pattern repeats too frequently. Consequently, for wide-angle scanning, grating lobes are shifted into the visible region (the physically observable angular range), which originated from the invisible region (representing the cyclic replica of the spectrum).  In \cite{BalanisAntennas,OrfanidisEWA}, the invisible and visible ranges are defined in terms of th e progressive phase $\Omega_{NM}^{x/y}$ ( Classically represented by $\psi$ ) span interval.
+These shifted grating lobes can have a maximum value equivalent to that of the main beam for isotropic sources.Therefore, to avoid aliasing and suppress these grating lobes, following the Nyquist theorem, the array spacing $d_x$ and $d_y$ must satisfy the conditions for the $x$- and $y$-directions, respectively \cite{OrfanidisEWA}:\cite{OrfanidisEWA}:
+\begin{align}{\label{CondFaseArraxx}}
+d_x<\frac{1}{1+|\sin\theta_s\cos\phi_s|}.
 \end{align}
-\begin{align}{\label{CW4EondFaseArrayy}}
-d_y<\frac{1}{1+|\sin\theta_s\sin\phi_s|}
+\begin{align}{\label{CondFaseArrayy}}
+d_y<\frac{1}{1+|\sin\theta_s\sin\phi_s|}.
 \end{align}
 \subsection{Discrete - Plane Wave and Transmission Line}
-The PWTL method is based on the continuity of the tangential electric fields of infinite planes, typical of reflection/refraction cases of Snell's law, but specifically for RIS, the generalized solution \cite{GSTC,EMPWTLModel}. To solve these problems, it's suitable to decompose in TM/TE modes. In this work, one shows the TM solution; hence, the normal component of the field influences the surface current, however, the reflection coefficient was assumed to be isotropic. In appendix A, the solutions found are equivalent to the transmission line theory. The media are seen as transmission lines with the characteristic impedance is equal to the wave intrinsic impedance. The medium 1 has $\eta^{TE/TM}_1$ wave intrinsic impedance,  and $\eta^{TE/TM}_2$ is the wave intrinsic impedance of the medium 2, and the free space intrinsic impedance $\eta^{TE/TM}_0$ . If medium 2 is identical to medium 1, and both are equal to free space, we have $\eta^{TE/TM}_{2}=\eta^{TE/TM}_1=\eta^{TE/TM}_0$. Thus, the reflection coefficient for each RIS element can be defined as:
+The $\ac{PWTL}$ method is based on the continuity of tangential electric fields across infinite planes, typical of reflection/refraction cases governed by Snell's law. For $\ac{RIS}$ specifically, a generalized solution is employed \cite{GSTC,EMPWTLModel}. To solve these problems, it is suitable to decompose the fields into $\ac{TM}/\ac{TE}$ modes. In this work, the $\ac{TM}$ solution is shown; thus, the normal component of the field influences the surface current. Note that, for simplicity, the reflection coefficient was assumed to be isotropic. In Appendix A, the solutions found are equivalent to $\ac{PWTL}$ theory. The media are seen as transmission lines where the characteristic impedance equals the wave intrinsic impedance. Medium 1 has an intrinsic wave impedance of $\eta_{1}$$(\Omega)$, and medium 2 has an intrinsic wave impedance of $\eta_{2}$ $(\Omega)$. The free space intrinsic impedance is $\eta_{0}$ $(\Omega)$. If medium 2 and medium 1 are identical and equal to free space, the intrinsic impedances are equal: $\eta_{2}=\eta_1=\eta_0$. Under these conditions, the reflection coefficient $\Gamma$ for each $\ac{RIS}$ element $(N,M)$ can be defined in terms of the surface impedance $Z_s$ as:
 \begin{equation}
     \Gamma(N,M)=\frac{-\eta^{TE/TM}_0}{2Z_s(N,M)+\eta^{TE/TM}_0}.
 \end{equation}
@@ -213,56 +209,58 @@ And the surface impedance related to the reflection coefficient is:
 \end{equation}
 There, it is possible to tune the surface impedance to achieve the desired pattern from the array synthesis definition.
 
-
 \subsection{Continuous - Method of Moments Continuous and Single Layer }
-The advantage of the MoM bidimensional is to deal only with tangential fields and current, contrary to other FW simulations. A complex structure can be compressed  into a surface impedance.
-The scattering problem of the RIS is solved using the continuity analysis of the EM boundary conditions. Where the Discontinuity between the scattered and incident fields is dependent on the surface impedance:
+The advantage of the \ac{MoMCSL} is that it only deals with tangential fields and currents, unlike other volumetric $\ac{FW}$ simulations. Thus, a complex structure can be modeled using only a surface impedance ($Z_s$).The scattering problem of the $\ac{RIS}$ is solved by analyzing the continuity of the $\ac{EM}$ boundary conditions. The $\ac{EM}$ discontinuity between the scattered ($\mathbf{\overline{E}_s}$) and incident ($\mathbf{\overline{E}_{i}}$) fields is dependent on the surface impedance ($\mathbf{Z_s}$):
   \begin{equation}{\label{CondiçãoDeContorno}}
 [(\mathbf{\overline{E}_s}+\mathbf{\overline{E}_{i}})\cdot \mathbf{\overline{a}_t}]\mathbf{\overline{a}_t}=Z_s\mathbf{\overline{J}};
   \end{equation}
 
-The tangential components are $E_x^{i}$ and $E_y^{i}$  of the electric incident field, respectively, for each tangential Cartesian direction  $x$  and $y$ are expanded using the well-known solution of the INHOVP  \cite{BalanisAEM} , as shown in \ref{CampoExTangencialEmFunçãoJ} and \ref{CampoEyTangencialEmFunçãoJ}.  The first right term provides the effect of the RIS hardware elements on the density current, in general, ideal for discrete models. The vector magnetic potential is the second term, which accounts for the far-field contribution mostly. Discrete models generally rely on this solution part. The scalar electric potential is the third right term, typical of the near field and closely spaced charges :
-
+The tangential components, $E_x^{i}$ and $E_y^{i}$, of the incident electric field along the $x$ and $y$ Cartesian directions, respectively, are expanded using the well-known solution of the \ac{INVPWE} \cite{BalanisAEM}, as shown in Equations \ref{CampoExTangencialEmFunçãoJ} and \ref{CampoEyTangencialEmFunçãoJ}. The integral equations are:
 \begin{equation}{\label{CampoExTangencialEmFunçãoJ}}
-  E_{x}^i=Z_s \mathbf{\overline{J}}\cdot \mathbf{\overline{a}_x}+j\omega \mu \iint\limits_S \mathbf{\overline{J}}\cdot \mathbf{\overline{a}_x}\frac{e^{-j k R}}{4 \pi R} dS^{'} -
-     \frac{\partial }{\partial x}  \biggl[ \frac{1}{j\omega \epsilon}\iint\limits_S  (\frac{\partial J_x}{\partial x}+ \frac{\partial J_y}{\partial y} ) \frac{e^{-j k R}}{4 \pi R} dS^{'}  \biggl] .
+  E_{x}^i=Z_s \mathbf{\overline{J}}\cdot \mathbf{\overline{a}_x}+j\omega \mu \int_l \mathbf{\overline{J}}\cdot \mathbf{\overline{a}_x}\frac{e^{-j k R}}{4 \pi R} dl^{'} -
+     \frac{\partial }{\partial x}  \biggl[ \frac{1}{j\omega \epsilon}\int_l(\frac{\partial J_x}{\partial x}+ \frac{\partial J_y}{\partial y} ) \frac{e^{-j k R}}{4 \pi R} dl^{'}  \biggl] .
 \end{equation}
 \begin{equation}{\label{CampoEyTangencialEmFunçãoJ}}
-  E_{y}^i=Z_s \mathbf{\overline{J}}\cdot \mathbf{\overline{a}_y}+j\omega \mu \iint\limits_S\mathbf{ \overline{J}}\cdot \mathbf{\overline{a}_y} \frac{e^{-j k R}}{4 \pi R} dS^{'} -
-     \frac{\partial }{\partial y}  \biggl[ \frac{1}{j\omega \epsilon}\iint\limits_S  (\frac{\partial J_x}{\partial x}+ \frac{\partial J_y}{\partial y} ) \frac{e^{-j k R}}{4 \pi R} dS^{'}  \biggl] .
+  E_{y}^i=Z_s \mathbf{\overline{J}}\cdot \mathbf{\overline{a}_y}+j\omega \mu \int_l\mathbf{ \overline{J}}\cdot \mathbf{\overline{a}_y} \frac{e^{-j k R}}{4 \pi R} dl^{'} -
+     \frac{\partial }{\partial y}  \biggl[ \frac{1}{j\omega \epsilon}\int_l  (\frac{\partial J_x}{\partial x}+ \frac{\partial J_y}{\partial y} ) \frac{e^{-j k R}}{4 \pi R} dl^{'}  \biggl] .
 \end{equation}
-One defines $j$ as the imaginary unit, $k=\omega(\mu_0\epsilon_0)1/2$, $\omega$ is the angular frequency (rad/s), $\epsilon_0$ and $\mu_0$ are the magnetic permeability and electrical permittivity, respectively, in free space, and is the distance between $\mathbf{ \overline{J}}$ and the observation points on the RIS surface $S$. Thus, using the MoM, the density current is obtained considering FW  physics. 
+
+Where $j$ is the imaginary unit, $k=\omega\sqrt{\mu_0\epsilon_0}$ is the propagation constant, $\omega$ is the angular frequency ($rad/s$), $\epsilon_0$ ($F/m$) and $\mu_0$ ($H/m$) are the electrical permittivity and magnetic permeability, respectively, in free space, and $R$ ($m$)is the distance between the surface current source $\mathbf{\overline{J}}$ and the observation points on the $\ac{RIS}$ surface $S$ and outside. Thus, using the $\ac{MoM}$, the surfce density current $\mathbf{\overline{J}}$ is obtained considering $\ac{FW}$ physics. 
+
+The single term on the right-hand side ($Z_s\mathbf{\overline{J}}\cdot \mathbf{\overline{a}_x}$) accounts for the local effect of the \ac{EM} equivalent parameters of the \ac{HW} on the surface density current. The second term, governed by the Vector Magnetic Potential, accounts primarily for the far-field radiation contribution. The third term, derived from the Scalar Electric Potential ($\Phi$), is typical of the near field and accounts for mutual coupling and closely spaced charges.
 
 \subsubsection{Matrix Integral Form}
-The MoMCSL solves the boundary condition of eq.(\ref{CondiçãoDeContorno}) from the scalar electric potential and magnetic vector potential equations. 
+The \ac{MoMCSL} solves the boundary condition defined by Equation (\ref{CondiçãoDeContorno}) using the scalar electric potential ($\Phi$) and magnetic vector potential ($\mathbf{\overline{A}}$) equations.
 \begin{equation}{\label{CondiçãoDeContorno}}
     [(\mathbf{\overline{E}_s}+\mathbf{\overline{E}_{i}})\cdot \mathbf{\overline{a}_t}]\mathbf{\overline{a}_t}=Z_{s}\mathbf{\overline{J}}.
   \end{equation}
 
-And they will be transformed into a single index $I$ or $J$, since the solution of Maxwell's equations presents coupling between the polarizations of the current densities and electric field, in other words, the current density $J_x$ depends linearly on all the other current elements in $x$ and in $y$. Thus, the index $J$ refers to the element analyzed, and $I$ refers to the contribution of the other elements on it.The indices $n,m$ refer, respectively, to the rows and columns of the discretization, both for the current density and for the surface impedance in $x$ and $y$. Where $n=1$ refers to the most negative position on the $x$ axis and $n=N_{x}$, to the most positive position, similarly for $m$ and $y$. 
+In order to transform into a matricial system, the two-dimensional (2D) grid variables are transformed into a single index $I$ or $J$ (a process called serialization). This is necessary because the solution of Maxwell's equations presents coupling between the current polarizations, meaning the current density $J_x$ depends linearly on all other current elements in both $x$ and $y$. Thus, index $J$ refers to the receiving (or testing) element, and index $I$ refers to the contributing (or source) element.
+The 2D indices $n$ and $m$ refer to the discretization rows and columns. $n=1$ refers to the most negative position on the $x$ axis, and $n=N_{x}$ to the most positive position. Similarly for $m$ and $y$. The single index $I$ or $J$ for the current density elements is defined by:
 \begin{equation}
 \begin{cases}
 I,J=(n-1) N_x+m ,e \ J_x^{nm}=J_{J} \ ou \ J_{I},\\
 I,J=N_y(N_x-1)+(n-1) N_x+m ,e \ J_y^{nm}=J_{J} \ ou \ J_{I}.
 \end{cases}
 \end{equation}
-Therefore, the boundary condition of eq. (\ref{BoundaryCondition}) can be matrixically described below the solution of \cite{KarloGabrielPaper},
+Where $N_{xx} = N_y(N_x-1)$ and $N_{yy} = N_x(N_y-1)$ (assuming a specific $\ac{MoM}$ basis function placement, such as Rao-Wilton-Glisson).
+Therefore, the boundary condition of Equation (\ref{CondiçãoDeContorno}) can be described in matrix form, following the approach of \cite{KarloGabrielPaper}:
 \begin{equation}
 [\Delta V_J^i]_{N_t \times 1} +[Z_{JI}]_{N_t \times N_t}[J_I]_{N_t \times 1}= [Z_{s}^J\Delta l_J]_{N_t \times N_t}[J_I]_{N_t \times 1}.
-\end{equation} 
-One defines $[Z_{JI}]_{N_t \times N_t}$, as the scattering impedance encapsulating the vector magnetic potential and electric scalar potential. Besides, to simplify the computational calculation, the transformation of a two-dimensional $E^i_x$  induced voltage matrix $[\Delta V^{n,m}_x]_{N_y \times (N_x-1)}$ and a two-dimensional $E_y^i$ induced voltage matrix  $[\Delta V^{n,m}_y]_{(N_y-1) \times N_x}$ into a single column vector with $N_t=N_y(N_x-1)+N_x(N_y-1)=N_{xx}+N_{yy}$ elements is used:
+\end{equation}
+To simplify the computational process, the induced voltage term (from the incident field) and the current density are serialized into single column vectors with $N_t$ elements. The two-dimensional $E^i_x$  induced voltage matrix $[\Delta V^{n,m}_x]_{N_y \times (N_x-1)}$ and the $E_y^i$ induced voltage matrix  $[\Delta V^{n,m}_y]_{(N_y-1) \times N_x}$, where the total number of unknowns is $N_t = N_{xx}+N_{yy}$: 
 \begin{equation}
     [\Delta V_J]_{N_t \times 1}= \begin{bmatrix}[\Delta V^{x}_J]_{N_{xx}\times 1} \\ [\Delta V^{y}_J]_{N_{yy}\times 1}\end{bmatrix}.  
 \end{equation}
-Similarly, for current density elements, a single vector;
+Similarly, for current density elements, where $[J^{x}_J]$ refers to the serialized $x$-component of surface density current and $[J^{y}_J]$ refers to the serialized $y$-component of surface density current;
 \begin{equation}
     [J_I]_{N_t \times 1}= \begin{bmatrix} [J^{x}_J]_{N_{xx}\times 1} \\ [J^{y}_J]_{N_{yy}\times 1}\end{bmatrix}.  
 \end{equation}
-The surface impedance term is represented by a diagonal matrix, since it is considered that the anisotropic surface impedances themselves only vary in their planar Cartesian directions independently.
+The surface impedance term is represented by a block diagonal matrix. This implies that the surface impedance is simplified to be uncoupled between the $x$ and $y$ polarizations, typical of isotropic materials:
 \begin{equation}
    [Z_s]=\begin{bmatrix}[Z_s^{xx}]_{N_{xx}\times N_{xx}}& [O]_{N_{xx}\times N_{yy}}\\
    [O]_{N_{yy}\times N_{xx}}&[Z_s^{yy}]_{N_{yy}\times N_{yy}}
-   \end{bmatrix}[\Delta l _J]_{N_t \times N_t},
+   \end{bmatrix},
 \end{equation}
 where,
 \begin{equation}
@@ -272,28 +270,25 @@ where,
     [Z_s^{yy}]_{N_{yy}\times N_{yy}}=[diag ([(Z_s)_{N_{xx}+1}^y,...,(Z_s)_J^y,...,(Z_s)_{N_t}^y)].
 \end{equation}
 
-
 \subsubsection{Surface Impedance}
-
-The surface impedance, taking into account the effects of the scalar potential and the magnetic vector potential of the structure (see Appendix B) is given by: 
+The surface impedance ($Z_s$) required for the $\ac{MoMCSL}$ formulation is determined by combining the $\ac{MoM}$ matrix system with the desired amplitude and phase characteristics derived from array theory RC. This process inherently accounts for the full-wave effects of the scalar and magnetic vector potentials (see Appendix B).
 \begin{equation}\label{eq:ZsMoMCSL}
 \begin{aligned}
  \bigl  [Z_{s}]_J = 
   \frac{  \biggl\{[\Delta V_J^i]_{N_t \times 1}  +[ \Gamma_J 
  ]_{N_t \times 1} \odot [{\Delta V_J^i}]_{N_t \times 1}\biggl\} \bigg|_{J}}
- {[Z_{JI}]^{-1}_{N_t \times N_t} \biggl\{[ \Gamma_J  
+ {\Delta l_J[Z_{JI}]^{-1}_{N_t \times N_t} \biggl\{[ \Gamma_J  
  ]_{N_t \times 1} \odot [{\Delta V_J^i}]_{N_t \times 1}\biggl\}\bigg|_{J}} .
    \end{aligned}
 \end{equation}
-In this way, the surface impedance, aided by array theory as described before, can simulate the equivalent circuit of physical beam steering phase shifters, taking into account mutual coupling and electromagnetic continuity.
-
+In summary, the surface impedance derived using the hybrid approach (array theory linked with \ac{MoM} and \acc{PWTL}) can simulate the equivalent circuit of physical beam steering phase shifters, while accurately accounting for mutual coupling and electromagnetic continuity. 
 
 \section{Numerical Results}
 
-In this chapter, the numerical results of the modeling with MoMCSL will be analyzed. The hybrid methodology will be used, combining the array theory for beam directional control and the PWTL method to map the control of the reflection coefficient in a surface impedance, with the physical characteristics for FW analysis of the MoM. However, since PTWL is not a full-wave method, it presents limitations that will be discussed below. Control using the physical modeling of the method of moments itself was also used to overcome some limitations.
+In this chapter, we analyze the numerical results obtained using the $\ac{MoMCSL}$ modeling. The hybrid methodology, which combines array theory for beam steering control and the $\ac{PWTL}$ method to map the reflection coefficient ($\Gamma$) to the surface impedance ($Z_s$) for $\ac{MoM}$ $\ac{FW}$ analysis, is utilized. However, since the $\ac{PWTL}$ method is not a full-wave solution, it presents limitations that will be discussed below. To overcome these limitations, control was also implemented directly using the physical modeling afforded by the $\ac{MoM}$ itself.
 
 \subsection{Mesh Validation}
-The mesh validation was performed in \cite{Lages2023}, comparing with the \textit{Array Factor Method} (AFM)\cite{RadAnalyisReflectarray}. One could observe that the density current for wide angles is not correctly inferred for $yoz$ plane for discrete models. Once, the tangential currents are truncated and considered zero, which is not the case. The normal components instead tend to vanish like a dipole density current; for this reason, the accordance in the $xoz$ plane is well fitted. Due to non-vanishing fields in $yoz$ plane, one has reflections of substantial intensity at the borders, generating surface waves. It can again be viewed as an array of dipoles whose body has a maximum of radiated energy in the broadside direction, with higher coupling. 
+The mesh validation was performed in \cite{Lages2023} by comparing the results with the \ac{AFM} \cite{RadAnalyisReflectarray}. It was observed that the current density for wide-angle beams is not correctly inferred by discrete models in the $yoz$ plane. This occurs because discrete models truncate the tangential currents and assume they are zero, which is incorrect. Conversely, the normal current density components tend to vanish, similar to a dipole current distribution; consequently, the agreement in the $xoz$ plane is well fitted. The non-vanishing tangential currents in the $yoz$ plane cause substantial reflections at the borders, generating surface waves. This behavior can be viewed as an array of dipoles, where the body structure has maximum radiated energy in the broadside direction, leading to higher mutual coupling.
 \begin{figure}[hbt!]
     \centering
     % Subfigure (a) - Takes 48% of the text width
@@ -313,16 +308,16 @@ The mesh validation was performed in \cite{Lages2023}, comparing with the \texti
     \end{subfigure}
     % Main Figure Caption and Label
     \caption{Main figure caption for both subfigures.}
-    \label{fig:main}
+    \label{fig:Meshvalidation}
 \end{figure}
 
 \subsection{Beam Control with Plane Wave and Transmission Line Model}
 
-In order to analyze the beam control, the normal incidence is presumed at 3.3 GHz with a surface area of $5\lambda \times 5\lambda$. We apply a phase tuning only in the $x$-direction across $5$ and 10 different impedances, choosing the target direction as $(\theta_s,\phi_s=0)$. Then, one considers $N_{ZsW}=1$, and $N_{yZs}=50$ and variable $N_{ZsL}$, but the one keeps $N_{xZs}N_{ZsL}=50$ constant, in order to have $50$ meshes in $x$-direction and $50$ meshes in $y$-direction. 
-Furthermore, for $N_{ZsL}=5$, it is expected grating lobes from the invisible region, because of the $\lambda$ spacing among the elements. Moreover, for non isotropic sources like dipoles whose normal density currents to the borders are null, the endfire beam are also beam. The AFM \cite{RadAnalyisReflectarray} is modeled considered a cosinoidal current. Nevertheless, there is mutual coupling; the surface impedance do not consider the mutual coupling of all polarizations and the surface waves, which generate more grating lobes as observed in Fig. \ref{fig:PWTLRCSBeam}. The continuity of the impedance yields parasitic lobes, even for $N_{ZsL}=10$, which has half-wavelength spacing. This behaviour is typical of metasurfaces or antenna arrays, especially those built on printed circuit board technology,  that is called blindness for wide angles.
+In order to analyze the beam control, the normal incidence is assumed at $3.3\,\text{GHz}$ on a surface area of $5\lambda \times 5\lambda$. Phase tuning is applied only in the $x$-direction across $N_{ZsL}=5$ and $N_{ZsL}=10$ distinct surface impedances, with the target steering direction set to $(\theta_s,\phi_s=0)$. For the analysis, we fix the number of elements in $y$ to $N_{ZsW}=1$ (total height $5\lambda$). We use a variable number of elements $N_{ZsL}$ in $x$, but ensure the total number of meshes in $x$ is $N_x= N_{xZs}N_{ZsL} = 50$, and the total number of meshes in $y$ is $N_y = N_{yZs}N_{ZsW} = 50$.
+For $N_{ZsL}=5$ (corresponding to an element spacing $d_x = \lambda$), grating lobes are expected to be shifted from the invisible region into the visible region. The \ac{AFM} \cite{RadAnalyisReflectarray} is modeled considering a cosinusoidal current distribution. The $\ac{PWTL}$-derived surface impedance, however, does not consider mutual coupling (of all polarizations) or surface waves, which generates additional parasitic lobes, as observed in Figure \ref{fig:PWTLBeam5}. The stepwise change in impedance across the $\ac{RIS}$ units yields parasitic lobes, which persist even for $N_{ZsL}=10$ (where the element spacing is $d_x = 0.5\lambda$). This phenomenon, known as blindness (or pattern degradation) for wide angles, is typical of metasurfaces and printed circuit antenna arrays.
 
-On the other side, it is importance to point out a good beam control until $40^{\circ}$ was achieved. Then, similarly to \cite{EMPWTLModel}, it is obtained a valid equivalence of the surface impedance and the reflection coeficient by the PWTL theory. Physically, it means that it does not matter if the position, the surface can be infinite or finitely small, the reflection coefficient is based on the equivelent surface impedance and direction/sense of plane waves.
-The misbehaviour of the results of Fig. \ref{fig:PWTLRCSBeam} is attributted to the fact that the surface impedance of \cite{EMPWTLModel} was modeled considering the mutual coupling for the desired reflection coefficient. It was not the case for the PWTL modeled in this work, the surface impedance is not the equivalent, because the scattering impedance should be accounted.
+Crucially, good beam control was achieved up to $40^{\circ}$. This confirms that the $\ac{PWTL}$ theory provides a valid equivalence between the surface impedance and the reflection coefficient, similar to the findings in \cite{EMPWTLModel}. Physically, this equivalence means that the reflection coefficient for an element depends solely on its equivalent surface impedance and the direction/sense of the plane waves, regardless of whether the element is considered infinite or finitely small.
+The misbehavior observed in Figure \ref{fig:PWTLBeam10} is attributed to the difference in $Z_s$ modeling: the surface impedance in \cite{EMPWTLModel} implicitly included mutual coupling effects (often called a Scattering Impedance), whereas the \ac{PWTL} model in this work uses a simple local $Z_s$ that does not account for these coupling effects.
 
 \begin{figure}[hbt!]
     \centering
@@ -330,7 +325,7 @@ The misbehaviour of the results of Fig. \ref{fig:PWTLRCSBeam} is attributted to 
     \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{FigImoc/Beam5_imresizer300.jpg}         \caption{Subfigure A's caption}
-        \label{fig:suba}
+        \label{fig:PWTLBeam5}
     \end{subfigure}%
     % Add horizontal space between subfigures
     \hfill
@@ -339,29 +334,33 @@ The misbehaviour of the results of Fig. \ref{fig:PWTLRCSBeam} is attributted to 
         \centering
         \includegraphics[width=\linewidth]{FigImoc/Beam10_imresizer300.jpg}
         \caption{Subfigure B's caption}
-        \label{fig:subb}
+        \label{fig:PWTLBeam10}
     \end{subfigure}
     % Main Figure Caption and Label
     \caption{Main figure caption for both subfigures.}
-    \label{fig:main}
+    
 \end{figure}
 
+Furthermore, the $\ac{PWTL}$ theory provides a valuable asset for the $\ac{MoMCSL}$ by translating the $\ac{HW}$'s equivalent circuits into a surface impedance ($Z_s$). However, it fails to provide the optimal phase distribution for the desired beam steering direction when considering $\ac{FW}$ continuity.
 
-\subsection{Beam Control Method of Moments Continuous and Single Layer}
+\subsection{Beam Control - Method of Moments Continuous and Single Layer}
 
-For the numerical results, unlike what was reported in \cite{Lages2023}, the beam control is performed by a mesh element $J$ and using the MoM formulation itself, assuming all FW effects.  The analysis frequency was also at $3.3$ GHz, as it is a 5G frequency. The RIS surface has $5\lambda \times 5\lambda$, having $N_x=50 \times N_y=50$ surface impedances. Therefore, $49\times50$ current elements $J_x^J$ or impedance $(Z_s)_{J}^x$ are obtained. Similarly, we have $50\times49$ current elements $J_y^J$ or impedance $(Z_s)_{J}^y$.
+For these numerical results, unlike the approach in \cite{Lages2023}, beam control is performed per mesh element ($J$) directly using the \ac{MoM} formulation to incorporate all \ac{FW} effects. The analysis frequency is $3.3\,\text{GHz}$ (a $5\text{G}$ frequency) on a $5\lambda \times 5\lambda$ \ac{RIS} surface. The total number of current unknowns ($N_t$) is determined by the $N_x=50$ and $N_y=50$ mesh discretization: $N_t = N_{xx} + N_{yy}$, where $N_{xx}=49 \times 50$ (currents $J_x$ and $Z_s^x$) and $N_{yy}=50 \times 49$ (currents $J_y$ and $Z_s^y$). The magnitude of the reflection coefficients ($\Gamma$) is assumed to be unitary.
 
-Beam control is analyzed for different analysis planes, and the magnitudes of the reflection coefficients were assumed to be unitary. Similar to phased array antennas (\textit{phased arrays}), which are used in telecommunications systems, the polarization of the wave scattered or redirected to the user is very important, especially if the receiving antennas are linearly polarized. For linearly polarized antennas, it is common to use the E plane (the plane containing the electric field with the highest radiated power) as the plane containing copolarization (COPOL). The H plane (the plane containing the magnetic field with the highest radiated power) contains the electric field component called cross-polarization (XPOL), which is undesirable in some scenarios because it amplifies noise.
+\subsubsection{\acl{COPOL}/\acl{XPOL} Definitions for \ac{RIS}}
+
+Beam control is analyzed for different analysis planes, and the magnitudes of the reflection coefficients were assumed to be unitary. Similar to phased array antennas (\textit{phased arrays}), which are used in telecommunications systems, the polarization of the wave scattered or redirected to the user is very important, especially if the receiving antennas are linearly polarized. For linearly polarized antennas, it is common to use the E-plane (the plane containing the electric field with the highest radiated power) as the plane containing \ac{COPOL}. The H-plane (the plane containing the magnetic field with the highest radiated power) contains the electric field component called \acl{XPOL}, which is undesirable in some scenarios because it amplifies noise.
 Quasi-isotropic antennas are also widely used in communication systems due to their spatial coverage; however, they are more susceptible to multipath phenomena that affect XPOL. Receiving antennas formed by antenna arrays would be ideal, as they can apply XPOL cancellation techniques \cite{XPC}.
 
-In this case, the RIS is a phased array. Other definitions of copolarization and cross-polarization are necessary because the spherical nature of electromagnetic wave radiation, with elements that are not purely linear or have polarization that can be customized by phase shifters, means that when analyzing different planes and directions, copolarization does not coincide with the canonical Cartesian directions, as defined by Ludwig's first definition \cite{Ludwig}. If, for a given application, COPOL and XPOL coincide with spherical coordinates, Ludwig's second definition is the most appropriate, for example, for H-aperture models and magnetic antennas such as loops. However, most sources are not found in these situations. Ludwig's third definition is more appropriate for directions/planes close to the plane of source polarization and maximum irradiation power, which is not the case for RIS, which can control the direction of maximum radiation, in addition to the source polarization that is not purely linear, becoming more complex in the case of certain scenarios that use circular and elliptical polarizations.
+In this case, the RIS is like a phased array. Other definitions of \acl{COPOL} and \acl{XPOL} are necessary because the spherical nature of electromagnetic wave radiation, with elements that are not purely linear or have polarization that can be customized by phase shifters, means that when analyzing different planes and directions, copolarization does not coincide with the canonical Cartesian directions, as defined by Ludwig's first definition \cite{Ludwig}. If, for a given application, COPOL and XPOL coincide with spherical coordinates, Ludwig's second definition is the most appropriate, for example, for H-aperture models and magnetic antennas such as loops. However, most sources are not found in these situations. Ludwig's third definition is more appropriate for directions/planes close to the plane of source polarization and maximum irradiation power, which is not the case for RIS, which can control the direction of maximum radiation, in addition to the source polarization that is not purely linear, becoming more complex in the case of certain scenarios that use circular and elliptical polarizations.
 
-The generalization of Ludwig's third definition was proposed in \cite{Ludwig3II} and, because it presents a smaller error for antenna models with aperture E, will be used in this work. However, it should be noted that the following model, while scientifically valuable, also has limitations for all RIS applications.
+We therefore adopt the generalized form of Ludwig's third definition \cite{Ludwig3II}, as it presents a smaller error for E-aperture models, while acknowledging its inherent limitations for all \ac{RIS} applications.
 
-These definitions were developed with antenna measurement systems in mind. However, for telecommunications systems, the continuous rotation of user antenna axes and beam steering by base stations may not fit perfectly with these definitions \cite{KernsPWS,BalanisAntennaHandbook}.
-Therefore, there is little clarity in the literature for these specific cases.
+These definitions were developed with antenna measurement systems in mind. However, for telecommunications systems, the continuous rotation of user antenna axes and beam steering by base stations may not fit perfectly with these definitions \cite{KernsPWS,BalanisAntennaHandbook}. There is little clarity in the literature for these specific cases.
 
-First, the plane $\phi=0^{\circ}$, the E plane, containing the maximum irradiation of the incident field, as illustrated in Fig. \ref{fig:Phi0}, is analyzed. The beam was switched to $\theta_s=30^{\circ}$ and \ $50^{\circ}$. The control method performed better than the analytical method for plane waves and transmission lines, which was initially limited to angles smaller than $40^{\circ}$ , with a strong presence of secondary lobes, which are highly undesirable in telecommunications systems. The fields and main beams are more solid and convex. However, it is worth noting that the results of \cite{Lages2023} are quite interesting given that the model was designed for infinite surfaces, which opens doors for other applied investigations.
+\subsubsection{ Beam Steering $\phi_s=0^{\circ}$ }
+
+First, the plane $\phi=0^{\circ}$, the E plane, containing the maximum irradiation of the incident field is analyzed. The beam was steered to $\theta_s=30^{\circ}$ and $50^{\circ}$,  as ilustrated, respectively, in Fig. \ref{fig:Phis0Thetas30} and Fig. \ref{fig:Phis0Thetas50}. This \ac{MoM} control method performed significantly better than the previous \ac{PWTL} analytical method, which was limited to angles less than $40^{\circ}$ and suffered from strong secondary lobes, which are highly undesirable in telecommunications systems. The resulting fields exhibit a more well-defined and cleaner main beam, confirming the necessity of including \ac{FW} effects. However, it is worth noting that the results of \cite{Lages2023} are quite interesting, given that the model was designed for infinite surfaces, which opens the door to further investigations.
 
 \begin{figure}[hbt!]
     \centering
@@ -376,19 +375,15 @@ First, the plane $\phi=0^{\circ}$, the E plane, containing the maximum irradiati
         \centering
         \includegraphics[width=0.8\linewidth]{FigSBRT/XPol_PhiS0_ThetaS30.png} 
         \caption{}
-        \label{fig:sube}
     \end{subfigure}
         \begin{subfigure}{0.48\textwidth}
         \centering
-        \includegraphics[width=0.8\linewidth]{FigSBRT/RCSZgS_PhiS0_ThetaS30.png} 
+        \includegraphics[width=0.8\linewidth]{FigSBRT/RCSZgS_PhiS0_ThetaS30.png}
         \caption{}
-        \label{fig:subf}
     \end{subfigure}
-
     % Main Figure Caption and Label
-      \caption{RCS em $dBm^2$: $\phi_S=0^{\circ}$, |COPOL| $\theta_s=30^{\circ}$ (a), |XPOL|  $\theta_s=30^{\circ}$ (b), |COPOL| $\theta_s=50^{\circ}$ (c), |XPOL| $\theta_s=50^{\circ}$ (d), Total $\theta_s=30^{\circ}$ (e), Total $\theta_s=50^{\circ}$ (f)}
-\label{fig:Phi0}
-    \label{fig:main}
+      \caption{RCS em $dBm^2$: $\phi_S=0^{\circ}$, |COPOL| $\theta_s=30^{\circ}$ (a), |XPOL|  $\theta_s=30^{\circ}$ (b) and |RCS| $\theta_s=30^{\circ}$  (c)}
+\label{fig:Phis0Thetas30}
 \end{figure}
 
 
@@ -397,51 +392,50 @@ First, the plane $\phi=0^{\circ}$, the E plane, containing the maximum irradiati
     % Subfigure (a) - Takes 48% of the text width
       \begin{subfigure}{0.48\textwidth}
         \centering
-        \includegraphics[width=0.8\linewidth]{FigSBRT/CoPol_PhiS0_ThetaS50.png} 
+        \includegraphics[width=0.8\linewidth]{FigSBRT/CoPol_PhiS0_ThetaS50.png}
         \caption{}
-        \label{fig:subd}
     \end{subfigure}
         \begin{subfigure}{0.48\textwidth}
         \centering
-        \includegraphics[width=0.8\linewidth]{FigSBRT/XPol_PhiS0_ThetaS50.png} 
+        \includegraphics[width=0.8\linewidth]{FigSBRT/XPol_PhiS0_ThetaS50.png}
         \caption{}
-        \label{fig:sube}
     \end{subfigure}
         \begin{subfigure}{0.48\textwidth}
         \centering
-        \includegraphics[width=0.8\linewidth]{FigSBRT/RCSZgS_PhiS0_ThetaS50.png} 
+        \includegraphics[width=0.8\linewidth]{FigSBRT/RCSZgS_PhiS0_ThetaS50.png}
         \caption{}
-        \label{fig:subg}
     \end{subfigure}  
     % Main Figure Caption and Label
-      \caption{RCS em $dBm^2$: $\phi_S=0^{\circ}$, |COPOL| $\theta_s=30^{\circ}$ (a), |XPOL|  $\theta_s=30^{\circ}$ (b), |COPOL| $\theta_s=50^{\circ}$ (c), |XPOL| $\theta_s=50^{\circ}$ (d), Total $\theta_s=30^{\circ}$ (e), Total $\theta_s=50^{\circ}$ (f)}
-\label{fig:Phi0}
+      \caption{RCS em $dBm^2$: $\phi_S=0^{\circ}$, |COPOL| $\theta_s=50^{\circ}$ (a), |XPOL|  $\theta_s=50^{\circ}$ (b) and |RCS| $\theta_s=50^{\circ}$ (c)}
+\label{fig:Phis0Thetas50}
 \end{figure}
- It can be noted that the XPOL level is very small in the E plane ($\phi=0^{\circ}$), where there is a good exclusion of the XPOL, which would be the ratio between the COPOL power and the XPOL. Thus, the transmitted power is specified in the COPOL as expected. Furthermore, the current density presents a good alignment with the $x$ component, which in the $\phi=0^{\circ}$ plane, is equivalent to the incident normal field component. Edge effects are less noticeable as shown in Fig. \ref{fig:CurrentPhi0_45Theta50}.
+It can be noted that the \ac{XPOL} level is very small in the E-plane ($\phi=0^{\circ}$), indicating good \ac{XPOL} suppression. This is measured by the ratio of \ac{COPOL} power to \ac{XPOL} power. Thus, the scattered power is primarily contained within the \ac{COPOL} component, as expected.Furthermore, the current density ($\mathbf{\overline{J}}$) presents good alignment with the $x$-component. In the $\phi=0^{\circ}$ plane, this $x$-component is the direction of the incident field's polarization, consistent with the \ac{RIS} elements being designed for $x$-polarization. As shown in Figure \ref{fig:CurrentPhi0Theta50}, the edge effects are less noticeable.
 
 \begin{figure}[hbt!]
     \centering
     % Subfigure (a) - Takes 48% of the text width
     \begin{subfigure}{0.48\textwidth}
         \centering
-        \includegraphics[width=0.8\linewidth]{FigSBRT/Current_PhiS0_ThetaS50.png} 
-        \caption{Subfigure A's caption}
-        \label{fig:suba}
-    \end{subfigure}%
-    % Add horizontal space between subfigures
+        \includegraphics[width=0.8\linewidth]{FigSBRT/Current_PhiS0_ThetaS50.png}
+        \caption{}
+        \label{fig:CurrentPhi0Theta50}
+    \end{subfigure}
     \hfill
-    % Subfigure (b) - Takes 48% of the text width
     \begin{subfigure}{0.48\textwidth}
         \centering
-        \includegraphics[width=0.8\linewidth]{FigSBRT/Current_PhiS45_ThetaS30.png}
-        \caption{Subfigure B's caption}
-        \label{fig:subb}
+        \includegraphics[width=0.8\linewidth]{FigSBRT/Current_PhiS45_ThetaS50_2.png}
+        \caption{}
+        \label{fig:CurrentPhi45Theta50}
     \end{subfigure}
     % Main Figure Caption and Label
-    \caption{Densidade de corrente para: (a) ($\phi_S=0^{\circ},\theta_s=50^{\circ})$ e (b)  ($\phi_S=45^{\circ},\theta_s=50^{\circ}$).}
-    \label{fig:CurrentPhi0_45Theta50}
+    \caption{Surface Current Density (A/m):  $(\phi_S=0^{\circ},\theta_s=50^{\circ})$ (a) and $(\phi_S=45^{\circ},\theta_s=50^{\circ})$  (b).}
+    \label{fig:CurrentPhi0And45Theta50}
 \end{figure}
-In the plane $\phi=90^{\circ}$, the scanning of the H plane beam of the normally incident wave was analyzed, and a good rejection of X-POL was also noted for $\phi_s=90^{\circ}$, which in this case, if treated with the Ludwig 2 definition, the $E_\theta$ component would no longer be copolarization, as it would present the lowest radiated power. The $E_\phi$ component would no longer be XPOL, transforming into COPOL.
+
+\subsubsection{ Beam Steering $\phi_s=90^{\circ}$ }
+
+In the $\phi=90^{\circ}$ plane (the H-plane of the normally incident wave), the beam scanning was analyzed, and a good rejection of \ac{XPOL} was noted in Fig. \ref{fig:Phis90Thetas50}. This good \ac{XPOL} rejection holds significance when considering Ludwig's second definition \cite{Ludwig}. In this scenario, the $E_\theta$ component would typically present the lowest radiated power and thus cease to be \ac{COPOL}, while the $E_\phi$ component would transition from \ac{XPOL} to the dominant \ac{COPOL} component.
+The scan loss, defined as the reduction in maximum gain when the beam is steered, remains within the $5 \ \text{dB}$ range (relative to the peak gain at boresight).
 
 \begin{figure}[hbt!]
     \centering
@@ -450,25 +444,22 @@ In the plane $\phi=90^{\circ}$, the scanning of the H plane beam of the normally
         \centering
         \includegraphics[width=0.8\linewidth]{FigSBRT/CoPol_PhiS45_ThetaS50.png} 
         \caption{}
-        \label{fig:subd}
+        \label{fig:4550}
     \end{subfigure}
         \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=0.8\linewidth]{FigSBRT/XPol_PhiS90_ThetaS50.png} 
         \caption{}
-        \label{fig:sube}
     \end{subfigure}
         \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=0.8\linewidth]{FigSBRT/RCSZgS_PhiS90_ThetaS50.png} 
         \caption{}
-        \label{fig:subg}
     \end{subfigure}  
     % Main Figure Caption and Label
-      \caption{RCS em $dBm^2$: $\phi_S=0^{\circ}$, |COPOL| $\theta_s=30^{\circ}$ (a), |XPOL|  $\theta_s=30^{\circ}$ (b), |COPOL| $\theta_s=50^{\circ}$ (c), |XPOL| $\theta_s=50^{\circ}$ (d), Total $\theta_s=30^{\circ}$ (e), Total $\theta_s=50^{\circ}$ (f)}
-\label{fig:Phi0}
+      \caption{RCS em $dBm^2$: $\phi_S=90^{\circ}$, |COPOL| $\theta_s=50^{\circ}$ (a), |XPOL|  $\theta_s=50^{\circ}$ (b) and |RCS| $\theta_s=50^{\circ}$ (c)}
+\label{fig:Phis90Thetas50}
 \end{figure}
-
 
 \begin{figure}[hbt!]
     \centering
@@ -477,39 +468,29 @@ In the plane $\phi=90^{\circ}$, the scanning of the H plane beam of the normally
         \centering
         \includegraphics[width=0.9\linewidth]{FigSBRT/CoPol_PhiS90_ThetaS50.png} 
         \caption{}
-        \label{fig:subd}
     \end{subfigure}
         \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=0.9\linewidth]{FigSBRT/XPol_PhiS45_ThetaS50.png} 
         \caption{}
-        \label{fig:sube}
     \end{subfigure}
         \begin{subfigure}{0.48\textwidth}
         \centering
         \includegraphics[width=0.9\linewidth]{FigSBRT/RCSZgS_PhiS45_ThetaS50_2.png} 
         \caption{}
-        \label{fig:subg}
     \end{subfigure}  
     % Main Figure Caption and Label
-      \caption{RCS em $dBm^2$: $\phi_S=0^{\circ}$, |COPOL| $\theta_s=30^{\circ}$ (a), |XPOL|  $\theta_s=30^{\circ}$ (b), |COPOL| $\theta_s=50^{\circ}$ (c), |XPOL| $\theta_s=50^{\circ}$ (d), Total $\theta_s=30^{\circ}$ (e), Total $\theta_s=50^{\circ}$ (f)}
-\label{fig:Phi0}
+      \caption{RCS em $dBm^2$: $\phi_S=45^{\circ}$, |COPOL| $\theta_s=50^{\circ}$ (a), |XPOL|  $\theta_s=50^{\circ}$ (b) and |RCS| $\theta_s=50^{\circ}$ (c)}
+\label{fig:Phis45Thetas50}
 \end{figure}
 
-In the plane $\phi=90^{\circ}$, the scanning of the H plane beam of the normally incident wave was analyzed, and a good rejection of X-POL was also noted for $\phi_s=90^{\circ}$, which in this case, if treated with the Ludwig 2 definition, the $E_\theta$ component would no longer be copolarization, as it would present the lowest radiated power. The $E_\phi$ component would no longer be XPOL, transforming into COPOL.
+\subsubsection{ Beam Steering $\phi_s=45^{\circ}$ }
 
-In this work, the plane $\phi=45^{\circ}$ was defined to study the beam scanning in an arbitrary plane that does not coincide with the EH planes, where the XPOL/COPOL behavior generally causes more errors for the Ludwig definitions as reported in \cite{Ludwig3II}. It can be observed in Figures \ref{fig:Phi0} and \ref{fig:RCS_phi90_45} that the beam control maintained a good field of view (FOV - \textit{Field of View}) of $\pm 50^{\circ}$ with side lobe levels lower than -10 $dB$ in the direction $(\phi_S=,\theta_s)$ as shown in Fig. \ref{fig:RCS_phi90_45}$(e)-(h)$. The level of secondary lobes is limited even for ideal arrays, since traditional reflection coefficient assignment methods, whose amplitude is constant, vary only the phase of the elements. Weight assignment techniques that vary both amplitude and phase, which can be resistive \cite{BalanisAntennas,ResistiveGamma} or active \cite{Lages2023}, can be observed.
+In this work, the plane $\phi=45^{\circ}$ was defined to study the beam scanning in an arbitrary plane that does not coincide with the EH planes, where the XPOL/COPOL behavior generally causes more errors for the Ludwig definitions as reported in \cite{Ludwig3II}. It can be observed in that the beam control maintained a good field of view (FOV - \textit{Field of View}) of $\pm 50^{\circ}$ with side lobe levels lower than -10 $dB$ in the direction $(\phi_S=45^{\circ})$ as shown in Fig. \ref{fig:Phis45Thetas50}. The level of secondary lobes is limited even for ideal arrays, since traditional reflection coefficient assignment methods, whose amplitude is constant, vary only the phase of the elements. Weight assignment techniques that vary both amplitude and phase, which can be resistive \cite{BalanisAntennas,ResistiveGamma} or active \cite{Lages2023}, can be observed. Edge discontinuities force the current vectors to curve because the normal magnetic fields vanish at the borders, as dictated by the boundary condition $\mathbf{J} = \mathbf{\overline{a}_z} \times (\mathbf{\overline{H}})$. The abrupt discontinuity between complex-valued impedances causes the density currents to bend, analogous to light refracting at an interface with a different refractive index. This bending is a result of the abrupt change in surface electrical potential. Similarly, strong bending occurs at the array edges. Therefore, a smooth phase variation (which minimizes abrupt impedance steps) helps to avoid \ac{XPOL} and secondary lobes. Usually, a higher number of elements helps to mitigate these effects. However, due to the proximity of the elements and the resulting capacitive and inductive coupling, these effects remain highly pronounced in finite antenna arrays.
 
-Note that in Fig. \ref{fig: CurrentPhi0_45Theta50} the currents, even if diagonally shifted to direct the field in the $\phi=45^{\circ}$ plane.
+\section{Conclusions}\label{Sec:Conclusions}
 
-\section{Conclusions}\label{sec5}
-
-This paper presented the initial study of an hybrid methodology that could unite the HW countepart based on the costly FW simulations and the channel analysis which simplifies and model statisticallythe propagation due to the huge scenarios. Comprising both in an EM compliant simulation which is only used for HW side.
-In the first moment, the beam control using the PWTL model was evaluated, which disregards the mutual coupling and the blindness caused by the surface waves.  A good beam control was obtained up to $40^{\circ}$ in the elevation plane, which cannot be seen as a bad outcome, hence the Snell Law showed very powerful to map the surface impedance of HW circuit and the reflection coefficient, being limited for wide angles.
-On the other hand, the model using the control of the MoMCSL FW physics, which is EM compliant, could overcome those effects. The beam sweep was performed for 3 different planes, reaching up to 50 Degrees of the elevation plane. 
-Nevertheless, this work can open new opportunities to the joint HW and Channel design for RIS.
-The hardware surface impedance can be designed such that it accounts for mutual coupling and the finitude of the structure. Then, the EM-compliant current density can be used for the channel analysis using Far-field approximations.
-
+This paper presents the initial study of a hybrid methodology that unites the costly \ac{HW} \acl{FW} simulations with channel analysis, which often simplifies propagation statistically due to the huge scenarios involved. This approach incorporates the \ac{HW} design into an \ac{EM}-compliant simulation. Initially, the beam control using the \ac{PWTL} model was evaluated, which disregards mutual coupling and the blindness caused by surface waves. A good beam control was obtained up to $40^{\circ}$ in the elevation plane. This demonstrates the effectiveness of the underlying principle, since Snell's Law is powerful for mapping the \acl{HW} circuit surface impedance to the reflection coefficient, despite the limitations at wide angles.Conversely, the control model using the \ac{MoMCSL} \ac{FW} physics, being \ac{EM}-compliant, successfully overcame these limitations. The beam sweep was performed for three different planes, reaching up to $50^{\circ}$ in the elevation plane.Consequently, this work opens new opportunities for the joint design of \ac{HW} and Channel models for \ac{RIS}. The \ac{HW} surface impedance can be designed to inherently account for mutual coupling and the finitude of the structure. Furthermore, the \ac{EM}-compliant current density obtained from the \ac{MoM} can be used directly for channel analysis using far-field approximations.
 
 %\backmatter
 \bmsection*{Author contributions}
@@ -541,44 +522,45 @@ online version of the article at the publisher’s website.
 
 \appendix
 
-\bmsection{Program codes appear in Appendix\label{ApendiceA}}
+\bmsection{Plane Wave and Transmission Line Theory\label{ApendiceA}}
 \vspace*{12pt}
-The position of analysis upon the RIS surface using Cartesian coordinates $(x,y,z)$ can be defined as by the position vector :\begin{equation}
-   \mathbf{ \overline{p}}=x\mathbf{\overline{a}_x} +y\mathbf{\overline{a}_x} +z\mathbf{\overline{a}_x} .
-\end{equation}
-The wave vector  convetion is given by $e^{-j \mathbf{\overline{k}}\cdot \mathbf{\overline{p}}}$, wave propagating in the  $\mathbf{\overline{a}_z}$ sense.  Thus, for the the incident field propating in $-\mathbf{\overline{a}_z}$ sense, the wave vector is given as:
+The position of analysis upon the \ac{RIS} surface using Cartesian coordinates $(x,y,z)$ is defined by the position vector:
 \begin{equation}
-   \mathbf{\overline{k}_{i}}=k(-\sin{\theta_i} \cos{}{\phi_i}\mathbf{\overline{a}_x} -\sin{\theta_i}\sin{\phi_i}\mathbf{\overline{a}_y} -\cos{\theta_i}\mathbf{\overline{a}_z} );
+   \mathbf{ \overline{p}}=p_x\mathbf{\overline{a}_x} +p_y\mathbf{\overline{a}_y} +p_z\mathbf{\overline{a}_z}.
 \end{equation}
-for the scattered field, the following wave vector:
+The wave vector  convetion is given by $e^{-j \mathbf{\overline{k}}\cdot \mathbf{\overline{p}}}$ term, being the wave propagating in the  $\mathbf{\overline{a}_z}$ sense.  Thus, for the the incident field propating in $-\mathbf{\overline{a}_z}$ sense, the wave vector is given as:
+\begin{equation}
+   \mathbf{\overline{k}_{i}}=k(-\sin{\theta_i} \cos{}{\phi_i}\mathbf{\overline{a}_x} -\sin{\theta_i}\sin{\phi_i}\mathbf{\overline{a}_y} -\cos{\theta_i}\mathbf{\overline{a}_z} ).
+\end{equation}
+For the scattered field, the following wave vector:
 \begin{equation}
    \mathbf{\overline{k}_{s}}=k(-\sin{\theta_i} \cos{\phi_i}\mathbf{\overline{a}_x} -\sin{\theta_i}\sin{\phi_i}\mathbf{\overline{a}_y} +\cos{\theta_i}\mathbf{\overline{a}_z} ).
 \end{equation}
 For the incidence of a plane wave TM, the following incident fields are given:
-\begin{subequations}{\label{TMIncFields}}
-\begin{equation}
+\begin{subequations}
+\begin{equation}{\label{TMEincFields}}
     \mathbf{\overline{E}_{i}}=(
  E_{\theta} \cos{\theta_i}\cos{\phi_i}\mathbf{\overline{a}_x} +
   E_{\theta}\cos{\theta_{i}} \sin{\phi_{i}}\mathbf{\overline{a}_y }
  -E_{\theta} \sin{\theta_i} \mathbf{ \overline{a}_z }
- )e^{-j\overline{k}_i\cdot \overline{p}}  
+ )e^{-j\mathbf{\overline{k}_i}\cdot \mathbf{\overline{p}}},
 \end{equation}
-\begin{align}
+\begin{align}{\label{TMHincFields}}
    \mathbf{ \overline{H}_{i}}=\frac{   \mathbf{\overline{k}_i}}{\eta_1|   \mathbf{\overline{k} _i}|}\times   \mathbf{ \overline{E}_{i}}=
   \frac{E_{\theta}}{\eta_1}
   \biggl[\sin{\phi_{i}}\mathbf{\overline{a}_x}
    - \cos{\phi_{i}}\mathbf{ \overline{a}_y}
- \biggl]e^{-j\mathbf{ \overline{k}_i}\cdot \overline{p}}  
+ \biggl]e^{-j\mathbf{ \overline{k}_i}\cdot \mathbf{\overline{p}}},  
 \end{align}
 \end{subequations}
 where $E_{\theta}$ is the ampitude of the $TM$ field, which has only $\theta$-component. The scattered EM fields are:
-\begin{subequations}{\label{TMEsFields}}
-\begin{multline}
+\begin{subequations}
+\begin{multline}{\label{TMEsFields}}
     \mathbf{\overline{E}_{s}}=
  ( E_{\theta}\Gamma_{\theta} \cos{\theta_i}\cos{\phi_i}\mathbf{\overline{a}_x} +
   E_{\theta}\Gamma_{\theta}\cos{\theta_{i}} \sin{\phi_{i}}\mathbf{\overline{a}_y }+ \\
  E_{\theta}\Gamma_{\theta} \sin{\theta_i}  \mathbf{\overline{a}_z} ) 
-  e^{-jk(-\sin{\theta_{i}} x + \cos{\theta_{i}}z) } 
+  e^{-j\mathbf{\overline{k}_s} \cdot \mathbf{\overline{p}} }, 
 \end{multline}
 \begin{multline}
     \mathbf{\overline{H}_{s}}=\frac{\mathbf{ \overline{k}_s}}{\eta_1|\mathbf{ \overline{k} _s}|}\times \mathbf{\overline{E}_{i}}=
@@ -589,96 +571,88 @@ where $E_{\theta}$ is the ampitude of the $TM$ field, which has only $\theta$-co
   (-\sin{\theta_i} \cos{\phi_i}\Gamma_{\theta}\cos{\theta_{i}} \sin{\phi_{i}}
   +\sin{\theta_i}\sin{\phi_i}\Gamma_{\theta} \cos{\theta_i}\cos{\phi_i})\mathbf{\overline{a}_z}
  \biggl]
-  e^{-j\mathbf{\overline{k}_s}\cdot \mathbf{\overline{p} }}    ,
+  e^{-j\mathbf{\overline{k}_s}\cdot \mathbf{\overline{p} }},    
 \end{multline} 
 \end{subequations}
 where $ \Gamma_{\theta}$ is the complex reflection coefficient for the TM mode, where in spherical coordiantes is the the $\theta$ component only. The transmitted fields, in turn:
-\begin{subequations}{\label{TMIncFields}}
-\begin{equation}
+\begin{subequations}
+\begin{equation}{\label{TME2Fields}}
    \mathbf{ \overline{E}_{2}} =(
  E_{2} \cos{\theta_2}\cos{\phi_i}   \mathbf{\overline{a}_x} +
   E_{2}\cos{\theta_{2}} \sin{\phi_{2}}   \mathbf{\overline{a}_y }
  -E_{2} \sin{\theta_2}     \mathbf{\overline{a}_z }
- )e^{-j   \mathbf{\overline{k}_2}\cdot    \mathbf{\overline{p}}}  
+ )e^{-j   \mathbf{\overline{k}_2}\cdot    \mathbf{\overline{p}}},  
 \end{equation}
 \begin{align}
     \mathbf{\overline{H}_{2}}=\frac{\mathbf{\overline{k}_2}}{\eta_2|\mathbf{\overline{k} _2}|}\times \mathbf{\overline{E}_{2}}=
-  \frac{E_{\theta}}{\eta_2}
+  \frac{E_{2}}{\eta_2}
   \biggl[\sin{\phi_{2}}\mathbf{\overline{a}_x}
    - \cos{\phi_{2}}\mathbf{ \overline{a}_y}
- \biggl]e^{-j\mathbf{\overline{k}_2}\cdot\mathbf{ \overline{p}}}  
+ \biggl]e^{-j\mathbf{\overline{k}_2}\cdot\mathbf{ \overline{p}}}.  
 \end{align}
 \end{subequations}
-
-Considering two continuous media with the presence of a surface impedance at their boundary. Then, by the continuity of the electromagnetic fields and the set of equations \ref{BoundaryFields}-\ref{BoundaryCurrent} we have,
+Considering two continuous media with the presence of a surface impedance at their boundary. Then, by the continuity of the electromagnetic fields:
 \begin{equation}{\label{BoundaryFieldsEiEs}}
-[(   \mathbf{\overline{E}_i}+   \mathbf{   \mathbf{\overline{E}_s}}) \cdot \mathbf{\overline{a}_t}]\mathbf{\overline{a}_t} =[\mathbf{\overline{E}_{2}}\cdot \mathbf{\overline{a}_t}]\mathbf{\overline{a}_t}
+[(   \mathbf{\overline{E}_i}+   \mathbf{   \mathbf{\overline{E}_s}}) \cdot \mathbf{\overline{a}_t}]\mathbf{\overline{a}_t} =[\mathbf{\overline{E}_{2}}\cdot \mathbf{\overline{a}_t}]\mathbf{\overline{a}_t}.
 \end{equation}
-\begin{align}
- E_{\theta}(1+\Gamma_{\theta} )\cos{\theta_i}\cos{\phi_i}\mathbf{\overline{a}_x} +
-  E_{\theta}(1+\Gamma_{\theta})\cos{\theta_{i}} \sin{\phi_{i}}\mathbf{\overline{a}_y} =
+Thus, replacing (\ref{TMEincFields}),(\ref{TMEsFields}) and (\ref{TME2Fields}) into (\ref{BoundaryFieldsEiEs}): 
+\begin{multline}
+E_{\theta}(1+\Gamma_{\theta} )\cos{\theta_i}\cos{\phi_i}\mathbf{\overline{a}_x} +
+  E_{\theta}(1+\Gamma_{\theta})\cos{\theta_{i}} \sin{\phi_{i}}\mathbf{\overline{a}_y} =\\
    E_{2} \cos{\theta_2}\cos{\phi_2}\mathbf{\overline{a}_x} +
-  E_{2}\cos{\theta_{2}} \sin{\phi_{2}}\mathbf{\overline{a}_y}
-\end{align} 
-For $x$
-\begin{equation}
-  E_{2}=  \frac{E_{\theta}(1+\Gamma_{\theta} )\cos{\theta_i}\cos{\phi_i}}{ \cos{\theta_2}\cos{\phi_2}}
+  E_{2}\cos{\theta_{2}} \sin{\phi_{2}}\mathbf{\overline{a}_y}.
+\end{multline}
+For $\mathbf{\overline{a}_x}$ terms,
+\begin{equation}{\label{E2xx}}
+  E_{2}=  \frac{E_{\theta}(1+\Gamma_{\theta} )\cos{\theta_i}\cos{\phi_i}}{ \cos{\theta_2}\cos{\phi_2}}.
 \end{equation}
-For $y$
-\begin{equation}
-  E_{2}=  \frac{ E_{\theta}(1+\Gamma_{\theta})\cos{\theta_{i}} \sin{\phi_{i}}}{ \cos{\theta_{2}} \sin{\phi_{2}}}
+For $\mathbf{\overline{a}_y}$ terms,
+\begin{equation}{\label{E2yy}}
+  E_{2}=  \frac{ E_{\theta}(1+\Gamma_{\theta})\cos{\theta_{i}} \sin{\phi_{i}}}{ \cos{\theta_{2}} \sin{\phi_{2}}}.
 \end{equation}
-From the boundary conditions of the magnetic field at the interface (\ref{BoundaryCurrent}):
-\begin{align}{\label{BoundaryHiHsTM}}
+It is required for a isotropic material that (\ref{E2xx}) should be equal to (\ref{E2yy}), then it implies $\phi_2=\phi_i$. From the boundary conditions of the magnetic field at the interface:
+\begin{multline}{\label{BoundaryHiHsTM}}
  \mathbf{\overline{a}_z}\times\mathbf{\overline{H}_1}=  \mathbf{\overline{a}_z}\times\mathbf{(\overline{H}_i}+\mathbf{\overline{H}_s})=
  \frac{E_{\theta}}{\eta_1}
-  \biggl[\cos{\phi_{i}}\mathbf{ \overline{a}_x}+\sin{\phi_{i}}\mathbf{\overline{a}_y}  +
+  \biggl[\cos{\phi_{i}}\mathbf{ \overline{a}_x}+\sin{\phi_{i}}\mathbf{\overline{a}_y}  +\\
  (-\Gamma_{\theta} \cos^2{\theta_i}\sin{\phi_{i}}-\Gamma_{\theta} \sin^2{\theta_i}\sin{\phi_i})\mathbf{\overline{a}_y} +\\
- (-\Gamma_{\theta} \cos^2{\theta_i}\cos{\phi_i}-\Gamma_{\theta} \cos^2{\theta_i}\cos{\phi_i})\mathbf{\overline{a}_x}\biggl]
-\end{align}
+ (-\Gamma_{\theta} \cos^2{\theta_i}\cos{\phi_i}-\Gamma_{\theta} \cos^2{\theta_i}\cos{\phi_i})\mathbf{\overline{a}_x}\biggl],
+\end{multline}
 \begin{equation}{\label{BoundaryH2}}
- \mathbf{\overline{a}_z}\times   \mathbf{\overline{H}_2}=  \frac{E_{\theta}}{\eta_2}
+ \mathbf{\overline{a}_z}\times   \mathbf{\overline{H}_2}=  \frac{E_{2}}{\eta_2}
   \biggl[
    \cos{\phi_{2}}\mathbf{ \overline{a}_x}+\sin{\phi_{2}}\mathbf{\overline{a}_y}
- \biggl]
+ \biggl].
 \end{equation}
-For $y$, replacing (\ref{BoundaryFieldsEiEs})-(\ref{BoundaryHiHsTM} )in (\ref{CondiçãoDeContorno}):
-\begin{equation}
-(1+\Gamma_{\theta})
-  =Z_s^{yy}
-  \biggl[ \frac{1}{\eta_1\cos{\theta_i}}(-\Gamma_{\theta} +1)
-  -\frac{(1+\Gamma_{\theta} )}{\eta_2 \cos{\theta_2}}
-  \biggl ]
-\end{equation}
-For $x$, replacing (\ref{BoundaryFieldsEiEs})-(\ref{BoundaryHiHsTM} )in (\ref{CondiçãoDeContorno}):
+For $\mathbf{\overline{a}_y}$ terms, replacing left-hand terms of (\ref{BoundaryFieldsEiEs}),(\ref{E2xx})(\ref{BoundaryHiHsTM}),(\ref{BoundaryH2}) in (\ref{CondiçãoDeContorno}). And for $\mathbf{\overline{a}_x}$ terms, replacing left-hand terms of (\ref{BoundaryFieldsEiEs}),(\ref{E2yy})(\ref{BoundaryHiHsTM}),(\ref{BoundaryH2}) in (\ref{CondiçãoDeContorno}). we obtain the same expression in the folowing:
 \begin{equation}
 (1+\Gamma_{\theta} )
-  =Z_s^{xx}
+  =Z_s
   \biggl[ \frac{1}{\eta_1\cos{\theta_i}}(-\Gamma_{\theta} +1)
   -\frac{(1+\Gamma_{\theta}  )}{\eta_2 \cos{\theta_2}}
-  \biggl ]
+  \biggl ].
 \end{equation}
-Assuming that, $\eta_1^{TM}=\eta_1\cos{\theta_{i}}$ and $\eta_2^{TM}=\eta_2\cos{\theta_{2}}$ and rearranging the equations:
+Assuming $\eta_1^{TM}=\eta_1\cos{\theta_{i}}$ and $\eta_2^{TM}=\eta_2\cos{\theta_{2}}$ and rearranging the equations:
 \begin{equation}
-\Gamma_\theta(1+\frac{{Z_s^{xx/yy}} }{ \eta_2^{TM}}+\frac{Z_s^{xx/yy}}{\eta_1^{TM}})
+\Gamma_\theta(1+\frac{{Z_s} }{ \eta_2^{TM}}+\frac{Z_s}{\eta_1^{TM}})
 = 
--1 -\frac{Z_s^{xx/yy} }{\eta_2^{TM} }+\frac{Z_s^{xx/yy}}{\eta_1^{TM}}
+-1 -\frac{Z_s }{\eta_2^{TM} }+\frac{Z_s}{\eta_1^{TM}},
 \end{equation}
 \begin{equation}
-\Gamma_\theta=\frac{-\eta_1^{TM}(\eta_2^{TM}+Z_s^{xx/yy}) +Z_s^{xx/yy} \eta_2^{TM} }
-{\eta_1^{TM}(\eta_2^{TM}+Z_s^{xx/yy}) +Z_s^{xx/yy} \eta_2^{TM}}
+\Gamma_\theta=\frac{-\eta_1^{TM}(\eta_2^{TM}+Z_s) +Z_s \eta_2^{TM} }
+{\eta_1^{TM}(\eta_2^{TM}+Z_s) +Z_s \eta_2^{TM}}.
 \end{equation}
-If observed from the transmission line point of view, the reflection coefficient is calculated in relation to the intrinsic impedance of medium 1 and the input impedance seen at the surface or input impedance, the parallel circuit between $Z_s$ and the intrinsic impedance of the incident wave $\eta^{TM}_{2}$. Therefore, the impedance seen from the RIS as a function of the surface impedance and the impedance of medium 2, which can be considered a transmission line, is given by:
+If this is observed from the transmission line point of view, the reflection coefficient is calculated in relation to the intrinsic impedance of medium 1 ($\eta_1^{TM}$) and the input impedance ($Z_{in}$) seen at the boundary. The input impedance $Z_{in}$ is formed by the parallel combination of the surface impedance $Z_s$ and the characteristic impedance of medium 2 ($\eta_2^{TM}$).The input impedance seen by the incident wave is:
 \begin{equation}{\label{ImpedanciaZinParaleloZsEta2}}
-   Z_{in}= \frac{Z_s \eta_2^{TM} }{\eta_2^{TM}+Z_s^{yy}}
+   Z_{in}= \frac{Z_s \eta_2^{TM} }{\eta_2^{TM}+Z_s^{yy}}.
 \end{equation}
-If medium 2 is identical to medium 1, and both are free space, since the surface impedance encapsulates the entire structure, we have $\eta^{TM}_{2}=\eta^{TM}_1=\eta^{TM}_0$. And the reflection coefficient is deduced as:
+If medium 2 is identical to medium 1 (e.g., free space, $\eta_1^{TM}=\eta_2^{TM}=\eta_0^{TM}$), the reflection coefficient is derived as:
 \begin{equation}
-   \Gamma= \frac{Z_{in}-\eta_1^{TM}}
-    {Z_{in}+\eta_1^{TM}}
+   \Gamma= \frac{Z_{in}-\eta_0^{TM}}
+    {Z_{in}+\eta_0^{TM}}.
 \end{equation}
 
-\bmsection{Section title of second appendix\label{ApendiceB}}%
+\bmsection{Matricial Form MoMCSL\label{ApendiceB}}%
 \vspace*{12pt}
 By definition, the Reflection coefficient is the ratio between the scattered field and the incident electric field of an electromagnetic wave, or the ratio between the scattered field induced voltage $V_s$ and the incident induced voltage $V_i$.
  \begin{equation}
@@ -693,13 +667,13 @@ For the two-dimensional MoM we have the reflection coefficient of each element i
  ]  = [\Delta V_J^s]_{N_t \times 1}\odot{[\frac{1}{\Delta V_J^i}]_{N_t \times 1}}.
    \end{aligned}
 \end{equation}
-We have from that the current density of the method of moments \cite{Lages2023}:
+Considering $\odot$ as the hadarmard product. Then, we have from that the current density of the method of moments \cite{Lages2023}:
 \begin{equation}\label{eq:JMatrix}
-  [J_I]_{N_t \times 1}=\{ [Z_{s}^J\Delta l_J]-[Z_{JI}]\}^{-1}_{N_t \times N_t} [\Delta V_J^i]_{N_t \times 1}..
+  [J_I]_{N_t \times 1}=\{ [Z_{s}^J\Delta l_J]-[Z_{JI}]\}^{-1}_{N_t \times N_t} [\Delta V_J^i]_{N_t \times 1}.
 \end{equation}
-Rearranging we have the incident voltage as:
+where $\Delta l_J$ is the discretization length, used for the voltage deduction from the electric field and surface density current path integration. Rearranging we have the incident voltage as:
 \begin{equation}
-[\Delta V_J^i]_{N_t \times 1}=\{ [Z_{s}^J\Delta l_J]-[Z_{JI}]\}_{N_t \times N_t}   [J_I]_{N_t \times 1}
+[\Delta V_J^i]_{N_t \times 1}=\{ [Z_{s}^J\Delta l_J]-[Z_{JI}]\}_{N_t \times N_t}   [J_I]_{N_t \times 1},
 \end{equation} 
 \begin{equation}
 [\Delta V_J^i]_{N_t \times 1} +[Z_{JI}]_{N_t \times N_t}[J_I]_{N_t \times 1}= [Z_{s}^J\Delta l_J]_{N_t \times N_t}[J_I]_{N_t \times 1}.
@@ -708,17 +682,16 @@ Therefore, due to the boundary condition (\ref{CondiçãoDeContorno}) , the scat
 \begin{equation}\label{DeltaVs}
   [\Delta V^s_J]_{N_t \times 1}= [Z_{IJ}]_{N_t \times N_t} [J_I]_{N_t \times 1}.
 \end{equation}
-Replacing (\ref{DeltaVs}) in (\ref{MoMCSLGamma}), one omits the order of the matrices to reduce the equations:
+Replacing (\ref{DeltaVs}) and (\ref{eq:JMatrix}) in (\ref{MoMCSLGamma}), one omits the order of the matrices to reduce the equations:
 \begin{equation}
 \begin{aligned}
-\bigl [ \Gamma_J  ]=\biggl\{[Z_{JI}]\{ [Z_{s}^J\Delta l_J]-[Z_{JI}]\}^{-1}[\Delta V_J] \biggl\} \odot{[\frac{1}{\Delta V_J^i}]}.
+ [ \Gamma_J   ]=\biggl\{[Z_{JI}]\{ [Z_{s}^J\Delta l_J]-[Z_{JI}]\}^{-1}[\Delta V_J] \biggl\} \odot{[\frac{1}{\Delta V_J^i}]},
 \end{aligned}
 \end{equation}
-
 Rearranging the equation to isolate the Surface Impedance $Z_{s}$, we obtain the following equation for the surface impedance:
 \begin{equation}\label{eq:ZsMoMCSL}
 \begin{aligned}
- \bigl  [Z_{s}^J] = 
+ [Z_{s}^J] = 
   \frac{  \biggl\{[\Delta V_J^i]_{N_t \times 1}  +[ \Gamma_J  
  ]_{N_t \times 1} \odot [{\Delta V_J^i}]_{N_t \times 1}\biggl\} \bigg|_{J}}
  {\Delta l_J[Z_{JI}]^{-1}_{N_t \times N_t} \biggl\{[ \Gamma_J  
